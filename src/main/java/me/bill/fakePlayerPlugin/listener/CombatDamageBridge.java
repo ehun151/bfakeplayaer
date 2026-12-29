@@ -12,6 +12,7 @@ import org.bukkit.plugin.EventExecutor;
 import org.bukkit.plugin.Plugin;
 
 import me.bill.fakePlayerPlugin.FakePlayerPlugin;
+import me.bill.fakePlayerPlugin.config.Config;
 import me.bill.fakePlayerPlugin.fakeplayer.FakePlayer;
 import me.bill.fakePlayerPlugin.fakeplayer.FakePlayerManager;
 import me.bill.fakePlayerPlugin.util.FppLogger;
@@ -109,7 +110,7 @@ public final class CombatDamageBridge implements Listener {
             // so FPP can keep the normal Bukkit armour, hurt animation and death handling.
             handledSetter.invoke(event, true);
             FakePlayerEntityListener.applyCombatDamage(target, damager, damage);
-            FppLogger.debugNmsDamage(
+            Config.debugNmsDamage(
                     "Combat damage applied to bot=" + fp.getName() + " damage=" + String.format("%.3f", damage));
         } catch (Throwable t) {
             FppLogger.debug("CombatDamageBridge failed: " + t.getMessage());

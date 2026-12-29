@@ -1,0 +1,565 @@
+﻿# ─────────────────────────────────────────────────────────────────────────────
+#  ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ ᴘʟᴜɢɪɴ  ·  language/en.yml
+#  Edit freely and run /fpp reload to apply changes without restarting.
+#
+#  Colour format: MiniMessage hex tags, e.g. <#A78BFA>text</#A78BFA>
+#  Style          : <bold>, <italic>, <underlined>, <strikethrough>
+#  Reset          : <reset>
+#
+#  ── FPP 2.0 "Bot Console" palette ──────────────────────────────────────────
+#    #A78BFA  violet       primary accent - bot names, numbers, headings, links
+#    #CABAFF  violet-soft  lighter violet - command / flag syntax
+#    #BAFF4F  lime         secondary accent - success, warnings, highlights
+#    #FF6A5C  red          errors (used sparingly)
+#    #EEECF7  ink          emphasised values / primary text
+#    #9691AB  mute         body copy / secondary text
+#    #5F5B73  mute-2       fine print, captions, punctuation
+#    #2A2735  line         borders / dividers / rule characters
+#
+#  Placeholders: {placeholder} - see each section for available ones
+#
+#  ⚠  Keys marked "INTERNAL" are used by the layout engine.
+#     You may adjust colours/characters but keep the key names intact.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Plugin prefix - prepended to all [FPP] messages ──────────────────────────
+#  Feel free to change the colour/text, but keep it short.
+prefix: "<#2A2735>[<#A78BFA>ꜰᴘᴘ</#A78BFA><#2A2735>]<reset> "
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  1 · INTERNAL LAYOUT  -  do not remove or rename these keys
+#  You may adjust colours/characters but keep the structure intact.
+# ═════════════════════════════════════════════════════════════════════════════
+
+# Horizontal rule used in headers and footers
+divider: "<#2A2735><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>"
+
+# Help menu  (placeholders {cmd}, {args}, {desc} required)
+help-header: "<#2A2735><st>━━━━━━━━━</st> <#A78BFA><bold>ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ ᴘʟᴜɢɪɴ</#A78BFA> <#2A2735><st>━━━━━━━━━</st>"
+help-entry:  "  <#A78BFA>/{cmd}</#A78BFA><#9691AB> {args} <#5F5B73>- <#EEECF7>{desc}"
+help-footer: "<#2A2735><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>"
+
+# Plugin info screen (/fpp bare) - header line
+info-screen-header: "  <#A78BFA><bold>ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ ᴘʟᴜɢɪɴ</#A78BFA> <#5F5B73>· <#9691AB>ꜰᴘᴘ"
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  2 · GENERIC ERRORS
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {0} - the root command name (e.g. "fpp")
+no-permission:  "{prefix}<#FF6A5C>ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ᴛᴏ ᴅᴏ ᴛʜɪꜱ."
+unknown-command: "{prefix}<#FF6A5C>ᴜɴᴋɴᴏᴡɴ ꜱᴜʙ-ᴄᴏᴍᴍᴀɴᴅ. <#9691AB>ᴛʀʏ <#A78BFA>/{0} ʜᴇʟᴘ</#A78BFA><#9691AB> ꜰᴏʀ ᴀ ʟɪꜱᴛ."
+player-only:    "{prefix}<#FF6A5C>ᴏɴʟʏ ᴀ ᴘʟᴀʏᴇʀ ᴄᴀɴ ʀᴜɴ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ."
+invalid-number: "{prefix}<#FF6A5C>ɪɴᴠᴀʟɪᴅ ɴᴜᴍʙᴇʀ. ᴘʟᴇᴀꜱᴇ ᴇɴᴛᴇʀ ᴀ ᴘᴏꜱɪᴛɪᴠᴇ ɪɴᴛᴇɢᴇʀ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  3 · SPAWNING
+# ═════════════════════════════════════════════════════════════════════════════
+
+# ── Spawn results ──────────────────────────────────────────────────────────────
+# {count} - bots spawned  |  {total} - total active  |  {name} - bot name
+# {max}   - global cap    |  {limit} - personal limit
+spawn-success:            "{prefix}<#A78BFA>{count}</#A78BFA> <#9691AB>ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ(ꜱ) <#EEECF7>ꜱᴜᴍᴍᴏɴᴇᴅ<#9691AB>. <#5F5B73>(<#A78BFA>{total}</#A78BFA> <#9691AB>ᴀᴄᴛɪᴠᴇ<#5F5B73>)"
+spawn-actions-queued: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ᴡɪʟʟ ꜱᴛᴀʀᴛ <#A78BFA>{actions}</#A78BFA><#9691AB> ᴡʜᴇɴ ɪᴛ ɪꜱ ᴏɴʟɪɴᴇ."
+spawn-action-unknown: "{prefix}<#FF6A5C>ᴜɴᴋɴᴏᴡɴ ꜱᴘᴀᴡɴ ᴀᴄᴛɪᴏɴ <#A78BFA>{action}</#A78BFA><#FF6A5C>. ᴜꜱᴇ: attack, move, find, left-click, right-click, storage, sneak, freeze."
+spawn-action-denied: "{prefix}<#FF6A5C>ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ꜰᴏʀ <#A78BFA>{action}</#A78BFA><#FF6A5C>."
+spawn-action-bad-duration: "{prefix}<#FF6A5C>ɪɴᴠᴀʟɪᴅ ᴅᴜʀᴀᴛɪᴏɴ <#A78BFA>{value}</#A78BFA><#FF6A5C>. ᴜꜱᴇ 10t, 5s, 2m."
+spawn-action-unknown-preset: "{prefix}<#FF6A5C>ᴜɴᴋɴᴏᴡɴ ꜱᴘᴀᴡɴ ᴘʀᴇꜱᴇᴛ <#A78BFA>{preset}</#A78BFA><#FF6A5C>."
+spawn-invalid-count: "{prefix}<#FF6A5C>--count ᴍᴜꜱᴛ ʙᴇ ʙᴇᴛᴡᴇᴇɴ 1 ᴀɴᴅ <#A78BFA>{max}</#A78BFA><#FF6A5C>."
+spawn-actions-disabled: "{prefix}<#FF6A5C>ꜱᴘᴀᴡɴ ᴀᴄᴛɪᴏɴꜱ ᴀʀᴇ ᴅɪꜱᴀʙʟᴇᴅ ɪɴ ᴛʜᴇ ᴄᴏɴꜰɪɢ."
+spawn-max-reached:        "{prefix}<#FF6A5C>ᴍᴀx ʙᴏᴛ ʟɪᴍɪᴛ ʀᴇᴀᴄʜᴇᴅ <#5F5B73>(<#A78BFA>{max}</#A78BFA> <#9691AB>ʙᴏᴛꜱ<#5F5B73>)<#FF6A5C>. ᴅᴇʟᴇᴛᴇ ꜱᴏᴍᴇ ꜰɪʀꜱᴛ."
+spawn-user-limit-reached: "{prefix}<#FF6A5C>ʏᴏᴜ'ᴠᴇ ʀᴇᴀᴄʜᴇᴅ ʏᴏᴜʀ ᴘᴇʀꜱᴏɴᴀʟ ʙᴏᴛ ʟɪᴍɪᴛ <#5F5B73>(<#A78BFA>{limit}</#A78BFA> <#9691AB>ʙᴏᴛ(ꜱ)<#5F5B73>)<#FF6A5C>."
+spawn-no-names-left:      "{prefix}<#FF6A5C>ᴀʟʟ ɴᴀᴍᴇꜱ ɪɴ ᴛʜᴇ ᴘᴏᴏʟ ᴀʀᴇ ɪɴ ᴜꜱᴇ. <#9691AB>ʀᴇᴅᴜᴄᴇ ᴀᴄᴛɪᴠᴇ ʙᴏᴛꜱ ᴏʀ ᴀᴅᴅ ᴍᴏʀᴇ ɴᴀᴍᴇꜱ."
+# {name} - the rejected custom name (--name flag)
+spawn-invalid-name:       "{prefix}<#FF6A5C>'<#EEECF7>{name}</#EEECF7><#FF6A5C>' ɪꜱ ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ ʙᴏᴛ ɴᴀᴍᴇ <#5F5B73>(1-16 ʟᴇᴛᴛᴇʀꜱ, ɴᴜᴍʙᴇʀꜱ, ᴜɴᴅᴇʀꜱᴄᴏʀᴇꜱ)<#FF6A5C>."
+spawn-name-taken:         "{prefix}<#FF6A5C>ᴀ ʙᴏᴛ ɴᴀᴍᴇᴅ '<#EEECF7>{name}</#EEECF7><#FF6A5C>' ᴀʟʀᴇᴀᴅʏ ᴇxɪꜱᴛꜱ."
+spawn-name-online:        "{prefix}<#FF6A5C>ᴀ ʀᴇᴀʟ ᴘʟᴀʏᴇʀ ɴᴀᴍᴇᴅ '<#EEECF7>{name}</#EEECF7><#FF6A5C>' ɪꜱ ᴏɴʟɪɴᴇ - ᴘɪᴄᴋ ᴀɴᴏᴛʜᴇʀ ɴᴀᴍᴇ."
+spawn-invalid-location:   "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ: <#EEECF7>--location <x> <y> <z> <world></#EEECF7>."
+# {world} - the world name passed to --location that doesn't exist
+spawn-world-not-found:    "{prefix}<#FF6A5C>ᴡᴏʀʟᴅ '<#EEECF7>{world}</#EEECF7><#FF6A5C>' ᴡᴀꜱ ɴᴏᴛ ꜰᴏᴜɴᴅ."
+# {name} - bot name  |  {rarity} - e.g. 1/5000; sent to the spawner when a rare pool skin is rolled
+skin-rare-rolled:         "{prefix}<#BAFF4F>✨ <#A78BFA>{name}</#A78BFA> <#BAFF4F>ꜱᴘᴀᴡɴᴇᴅ ᴡɪᴛʜ ᴀ ʀᴀʀᴇ ꜱᴋɪɴ! <#5F5B73>(<#EEECF7>{rarity}</#EEECF7> ᴄʜᴀɴᴄᴇ<#5F5B73>)"
+
+player-not-found:   "{prefix}<#FF6A5C>ᴘʟᴀʏᴇʀ <#EEECF7>{player} <#FF6A5C>ɪꜱ ɴᴏᴛ ᴏɴʟɪɴᴇ."
+
+# ── Spawn cooldown ─────────────────────────────────────────────────────────────
+# {seconds} - seconds remaining
+spawn-cooldown: "{prefix}<#FF6A5C>ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ <#EEECF7>{seconds}s<#FF6A5C> ʙᴇꜰᴏʀᴇ ꜱᴘᴀᴡɴɪɴɢ ᴀɢᴀɪɴ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  4 · DELETE
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name}  - bot name  |  {count} - bots deleted
+delete-success:        "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ʜᴀꜱ ʙᴇᴇɴ <#EEECF7>ᴅɪꜱᴄᴏɴɴᴇᴄᴛᴇᴅ<#9691AB>."
+delete-all:            "{prefix}<#A78BFA>{count}</#A78BFA> <#9691AB>ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ(ꜱ) <#EEECF7>ᴅɪꜱᴄᴏɴɴᴇᴄᴛᴇᴅ<#9691AB>."
+delete-none:           "{prefix}<#FF6A5C>ɴᴏ ʙᴏᴛꜱ ᴀʀᴇ ᴄᴜʀʀᴇɴᴛʟʏ ᴀᴄᴛɪᴠᴇ."
+# Shown when a bulk despawn is attempted while bot persistence restore is still running
+delete-restore-in-progress: "{prefix}<#FF6A5C>ʙᴏᴛ ʀᴇꜱᴛᴏʀᴀᴛɪᴏɴ ɪꜱ ɪɴ ᴘʀᴏɢʀᴇꜱꜱ - ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ ᴀ ꜰᴇᴡ ꜱᴇᴄᴏɴᴅꜱ ᴀɴᴅ ᴛʀʏ ᴀɢᴀɪɴ."
+delete-not-found:      "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C> ᴡᴀꜱ ꜰᴏᴜɴᴅ."
+# {count} - number of bots randomly despawned
+delete-random-success: "{prefix}<#A78BFA>{count}</#A78BFA> <#9691AB>ʀᴀɴᴅᴏᴍ ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ(ꜱ) <#EEECF7>ᴅɪꜱᴄᴏɴɴᴇᴄᴛᴇᴅ<#9691AB>."
+# {count} - number of bots despawned in order (oldest first)
+delete-num-success:    "{prefix}<#A78BFA>{count}</#A78BFA> <#9691AB>ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ(ꜱ) <#EEECF7>ᴅɪꜱᴄᴏɴɴᴇᴄᴛᴇᴅ<#9691AB>."
+# {count} - number of bots despawned that belong to the sender
+delete-own-success:    "{prefix}<#A78BFA>{count}</#A78BFA> <#9691AB>ʏᴏᴜʀ ꜰᴀᴋᴇ ᴘʟᴀʏᴇʀ(ꜱ) <#EEECF7>ᴅɪꜱᴄᴏɴɴᴇᴄᴛᴇᴅ<#9691AB>."
+despawn-num-usage:     "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ: <#EEECF7>/fpp despawn --num <num></#EEECF7>."
+# Sent to the bot's owner when it dies and respawn-on-death is off (so it's despawned, not respawned)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  5 · LIST
+# ═════════════════════════════════════════════════════════════════════════════
+
+list-none: "  <#9691AB>ɴᴏ ʙᴏᴛꜱ ᴀʀᴇ ᴄᴜʀʀᴇɴᴛʟʏ ᴀᴄᴛɪᴠᴇ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  6 · BOT BROADCASTS
+# ═════════════════════════════════════════════════════════════════════════════
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  8 · INFO / DATABASE
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name} - bot or spawner name queried
+info-no-records:     "{prefix}<#FF6A5C>ɴᴏ ʀᴇᴄᴏʀᴅꜱ ꜰᴏᴜɴᴅ ꜰᴏʀ <#EEECF7>{name}<#FF6A5C>."
+info-db-unavailable: "{prefix}<#FF6A5C>ᴅᴀᴛᴀʙᴀꜱᴇ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ. ᴄʜᴇᴄᴋ ʏᴏᴜʀ ᴄᴏɴꜰɪɢ ᴀɴᴅ ꜱᴇʀᴠᴇʀ ʟᴏɢꜱ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  9 · TELEPORT
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name} - bot name
+tph-success:      "{prefix}<#9691AB>ᴛᴇʟᴇᴘᴏʀᴛᴇᴅ <#A78BFA>{name}</#A78BFA> <#9691AB>ᴛᴏ ʏᴏᴜ."
+tph-no-bots:      "{prefix}<#FF6A5C>ʏᴏᴜ ʜᴀᴠᴇ ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛꜱ."
+tph-specify-name: "{prefix}<#FF6A5C>ʏᴏᴜ ʜᴀᴠᴇ ᴍᴜʟᴛɪᴘʟᴇ ʙᴏᴛꜱ. <#9691AB>ꜱᴘᴇᴄɪꜰʏ ᴀ ɴᴀᴍᴇ."
+tph-not-found:    "{prefix}<#FF6A5C>ɴᴏ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+tph-not-yours:    "{prefix}<#FF6A5C>ʏᴏᴜ ᴅᴏ ɴᴏᴛ ᴏᴡɴ ᴀ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+tph-failed:       "{prefix}<#FF6A5C>ꜰᴀɪʟᴇᴅ ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ <#EEECF7>{name}<#FF6A5C>."
+tph-all-result:   "{prefix}<#9691AB>ᴛᴇʟᴇᴘᴏʀᴛᴇᴅ <#A78BFA>{count}</#A78BFA> <#9691AB>ʙᴏᴛ(ꜱ) ᴛᴏ ʏᴏᴜ. <#5F5B73>(<#9691AB>ꜰᴀɪʟᴇᴅ: <#EEECF7>{failed}</#EEECF7><#5F5B73>)"
+tp-specify-name:  "{prefix}<#FF6A5C>ᴍᴜʟᴛɪᴘʟᴇ ʙᴏᴛꜱ ᴀʀᴇ ᴀᴄᴛɪᴠᴇ. <#9691AB>ꜱᴘᴇᴄɪꜰʏ ᴡʜɪᴄʜ ᴏɴᴇ."
+tp-no-body:       "{prefix}<#FF6A5C>ɴᴏ ʙᴏᴛ ʙᴏᴅʏ ᴛᴏ ᴛᴇʟᴇᴘᴏʀᴛ ᴛᴏ ᴏʀ ꜰʀᴏᴍ."
+# {name} - bot display name
+tp-success:       "{prefix}<#9691AB>ᴛᴇʟᴇᴘᴏʀᴛᴇᴅ ʏᴏᴜ ᴛᴏ <#A78BFA>{name}</#A78BFA><#9691AB>."
+# {bots} - comma-separated list of active bot names
+tp-active-bots:   "  <#9691AB>ᴀᴄᴛɪᴠᴇ ʙᴏᴛꜱ: <#A78BFA>{bots}</#A78BFA>"
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  10 · XP COMMAND
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name} - bot name  |  {xp} - XP points collected  |  {seconds} - cooldown duration
+xp-not-found:       "{prefix}<#FF6A5C>ɴᴏ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+xp-success:         "{prefix}<#BAFF4F>✓</#BAFF4F> <#9691AB>ᴄᴏʟʟᴇᴄᴛᴇᴅ <#A78BFA>{xp}</#A78BFA> <#9691AB>xᴘ ꜰʀᴏᴍ <#A78BFA>{name}</#A78BFA><#9691AB>. <#5F5B73>ᴛʜᴇʏ ᴄᴀɴɴᴏᴛ ᴘɪᴄᴋ ᴜᴘ xᴘ ꜰᴏʀ {seconds}ꜱ."
+xp-no-xp:           "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA> <#9691AB>ʜᴀꜱ ɴᴏ xᴘ."
+xp-usage:           "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp xp <bot></#A78BFA><#9691AB>."
+xp-cooldown-active: "{prefix}<#FF6A5C><#EEECF7>{name}<#FF6A5C> ᴄᴀɴɴᴏᴛ ᴘɪᴄᴋ ᴜᴘ xᴘ ꜰᴏʀ ᴀɴᴏᴛʜᴇʀ <#EEECF7>{seconds}<#FF6A5C>ꜱ."
+xp-disabled:        "{prefix}<#FF6A5C>xᴘ ꜱʏꜱᴛᴇᴍ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ ɪɴ ᴄᴏɴꜰɪɢ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  12 · NETWORK ALERT  (cross-server receive)
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {message} - the alert text
+alert-received: "{prefix}<#FF6A5C><bold>ᴀʟᴇʀᴛ<reset> <#5F5B73>» <#EEECF7>{message}"
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  13 · SYNC  (config synchronisation)
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {file}  - config file name  |  {count} - files with local changes
+sync-not-available:     "{prefix}<#FF6A5C>ᴄᴏɴꜰɪɢ ꜱʏɴᴄ ɪꜱ ɴᴏᴛ ᴀᴠᴀɪʟᴀʙʟᴇ <#5F5B73>(ɴᴇᴛᴡᴏʀᴋ ᴍᴏᴅᴇ ᴏɴʟʏ<#5F5B73>)<#FF6A5C>."
+sync-usage:             "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp sync <push|pull|check|status> [file]</#A78BFA><#9691AB>."
+sync-push-success:      "{prefix}<#BAFF4F>✓</#BAFF4F> <#9691AB>ᴘᴜꜱʜᴇᴅ <#A78BFA>{file}</#A78BFA> <#9691AB>ᴛᴏ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-push-failed:       "{prefix}<#FF6A5C>ꜰᴀɪʟᴇᴅ ᴛᴏ ᴘᴜꜱʜ <#EEECF7>{file}<#FF6A5C> ᴛᴏ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-push-all-success:  "{prefix}<#BAFF4F>✓</#BAFF4F> <#9691AB>ᴘᴜꜱʜᴇᴅ <#A78BFA>ᴀʟʟ ᴄᴏɴꜰɪɢ ꜰɪʟᴇꜱ</#A78BFA> <#9691AB>ᴛᴏ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-pull-success:      "{prefix}<#BAFF4F>✓</#BAFF4F> <#9691AB>ᴘᴜʟʟᴇᴅ <#A78BFA>{file}</#A78BFA> <#9691AB>ꜰʀᴏᴍ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-pull-failed:       "{prefix}<#FF6A5C>ꜰᴀɪʟᴇᴅ ᴛᴏ ᴘᴜʟʟ <#EEECF7>{file}<#FF6A5C> ꜰʀᴏᴍ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-pull-all-success:  "{prefix}<#BAFF4F>✓</#BAFF4F> <#9691AB>ᴘᴜʟʟᴇᴅ <#A78BFA>ᴀʟʟ ᴄᴏɴꜰɪɢ ꜰɪʟᴇꜱ</#A78BFA> <#9691AB>ꜰʀᴏᴍ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-pull-no-updates:   "{prefix}<#9691AB>ᴀʟʟ ᴄᴏɴꜰɪɢ ꜰɪʟᴇꜱ ᴀʀᴇ ᴀʟʀᴇᴀᴅʏ ᴜᴘ ᴛᴏ ᴅᴀᴛᴇ."
+sync-pull-reload-hint:  "{prefix}<#9691AB>ʀᴜɴ <#A78BFA>/fpp reload</#A78BFA> <#9691AB>ᴛᴏ ᴀᴘᴘʟʏ ᴛʜᴇ ᴄʜᴀɴɢᴇꜱ."
+sync-check-has-changes: "{prefix}<#BAFF4F>⚠<reset> <#A78BFA>{file}</#A78BFA> <#9691AB>ʜᴀꜱ ʟᴏᴄᴀʟ ᴄʜᴀɴɢᴇꜱ <#5F5B73>(ᴅɪꜰꜰᴇʀᴇɴᴛ ꜰʀᴏᴍ ᴅᴀᴛᴀʙᴀꜱᴇ<#5F5B73>)."
+sync-check-no-changes:  "{prefix}<#BAFF4F>✓</#BAFF4F> <#A78BFA>{file}</#A78BFA> <#9691AB>ɪꜱ ᴜᴘ ᴛᴏ ᴅᴀᴛᴇ ᴡɪᴛʜ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-check-all-clean:   "{prefix}<#BAFF4F>✓</#BAFF4F> <#9691AB>ᴀʟʟ ᴄᴏɴꜰɪɢ ꜰɪʟᴇꜱ ꜱʏɴᴄʜʀᴏɴɪᴢᴇᴅ ᴡɪᴛʜ ᴅᴀᴛᴀʙᴀꜱᴇ."
+sync-check-summary:     "{prefix}<#9691AB>ꜱʏɴᴄ ꜱᴛᴀᴛᴜꜱ: <#A78BFA>{count}</#A78BFA> <#9691AB>ꜰɪʟᴇ(ꜱ) ᴡɪᴛʜ ʟᴏᴄᴀʟ ᴄʜᴀɴɢᴇꜱ."
+sync-status-no-network: "{prefix}<#FF6A5C>ꜱʏɴᴄ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ <#5F5B73>(ɴᴏᴛ ɪɴ ɴᴇᴛᴡᴏʀᴋ ᴍᴏᴅᴇ<#5F5B73>)<#FF6A5C>."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  15.5 · MOVE COMMAND  (directional bot movement input)
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name}   - bot display name
+# {player} - target player name
+move-usage:               "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp move <bot|--all> --to <bot|player></#A78BFA> <#9691AB>ᴏʀ <#A78BFA>/fpp move <bot|--all> --coords <x> <y> <z> [world]</#A78BFA> <#9691AB>ᴏʀ <#A78BFA>/fpp move <bot|--all> --stop</#A78BFA><#9691AB>."
+move-bot-not-found:       "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+move-bot-not-online:      "{prefix}<#FF6A5C>ʙᴏᴛ <#EEECF7>{name}<#FF6A5C> ɪꜱ ɴᴏᴛ ᴏɴʟɪɴᴇ ᴏʀ ʜᴀꜱ ɴᴏ ʙᴏᴅʏ."
+move-stopped:             "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴍᴏᴠᴇᴍᴇɴᴛ ꜰᴏʀ <#A78BFA>{name}</#A78BFA><#9691AB>."
+move-all-stopped:         "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴍᴏᴠᴇᴍᴇɴᴛ ꜰᴏʀ <#EEECF7>{count}</#EEECF7> <#9691AB>ʙᴏᴛ(ꜱ)<#9691AB>."
+move-to-target-not-found: "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ᴏʀ ᴏɴʟɪɴᴇ ᴘʟᴀʏᴇʀ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C> ᴛᴏ ᴡᴀʟᴋ ᴛᴏ."
+move-to-self:             "{prefix}<#FF6A5C>ᴀ ʙᴏᴛ ᴄᴀɴ'ᴛ ᴡᴀʟᴋ ᴛᴏ ɪᴛꜱᴇʟꜰ."
+move-coords-invalid:      "{prefix}<#FF6A5C>ɪɴᴠᴀʟɪᴅ ᴄᴏᴏʀᴅɪɴᴀᴛᴇꜱ. ᴜꜱᴇ <#EEECF7>--coords <x> <y> <z> [world]</#EEECF7><#FF6A5C>."
+move-world-not-found:     "{prefix}<#FF6A5C>ɴᴏ ᴡᴏʀʟᴅ ɴᴀᴍᴇᴅ <#EEECF7>{world}<#FF6A5C>."
+move-pathfind-started:    "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ᴡᴀʟᴋɪɴɢ ᴛᴏ <#EEECF7>{destination}</#EEECF7><#9691AB>."
+move-pathfind-arrived:    "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ᴀʀʀɪᴠᴇᴅ ᴀᴛ <#EEECF7>{destination}</#EEECF7><#9691AB>."
+move-pathfind-no-path:    "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ᴄᴏᴜʟᴅɴ'ᴛ ꜰɪɴᴅ ᴀ ᴘᴀᴛʜ ᴛᴏ <#EEECF7>{destination}</#EEECF7><#FF6A5C>."
+move-all-pathfind-started: "{prefix}<#9691AB><#EEECF7>{count}</#EEECF7> <#9691AB>ʙᴏᴛ(ꜱ) ᴡᴀʟᴋɪɴɢ ᴛᴏ <#EEECF7>{destination}</#EEECF7><#9691AB>. <#5F5B73>({skipped} ꜱᴋɪᴘᴘᴇᴅ)"
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  15.6 · INVENTORY COMMAND  (view/edit bot inventory)
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name} - bot display name
+inv-usage:       "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp inventory <bot></#A78BFA><#9691AB>."
+inv-not-found:   "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+inv-bodyless:    "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA> <#FF6A5C>ʜᴀꜱ ɴᴏ ʙᴏᴅʏ <#5F5B73>(ʙᴏᴅʏʟᴇꜱꜱ ʙᴏᴛ)<#FF6A5C>."
+inv-player-only: "{prefix}<#FF6A5C>ᴏɴʟʏ ᴀ ᴘʟᴀʏᴇʀ ᴄᴀɴ ᴏᴘᴇɴ ᴀɴ ɪɴᴠᴇɴᴛᴏʀʏ."
+inv-busy:        "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ɪꜱ ᴀʟʀᴇᴀᴅʏ ʙᴇɪɴɢ ᴇᴅɪᴛᴇᴅ ʙʏ ᴀɴᴏᴛʜᴇʀ ᴘʟᴀʏᴇʀ."
+inv-viewer-busy: "{prefix}<#FF6A5C>ʏᴏᴜ ᴀʟʀᴇᴀᴅʏ ʜᴀᴠᴇ ᴀ ʙᴏᴛ ɪɴᴠᴇɴᴛᴏʀʏ ᴏᴘᴇɴ. ᴄʟᴏꜱᴇ ɪᴛ ꜰɪʀꜱᴛ."
+inv-opened:      "{prefix}<#9691AB>ᴏᴘᴇɴᴇᴅ <#A78BFA>{name}</#A78BFA><#9691AB>'ꜱ ɪɴᴠᴇɴᴛᴏʀʏ."
+settings-bot-not-found: "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C> ꜰᴏʀ ʙᴏᴛ ꜱᴇᴛᴛɪɴɢꜱ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  15.7 · FREEZE COMMAND
+# ═════════════════════════════════════════════════════════════════════════════
+
+freeze-usage:         "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp freeze <bot|all> [on|off]</#A78BFA><#9691AB>."
+freeze-not-found:     "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+freeze-frozen:        "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA> <#9691AB>ɪꜱ ɴᴏᴡ <#EEECF7>ꜰʀᴏᴢᴇɴ</#EEECF7><#9691AB>."
+freeze-unfrozen:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA> <#9691AB>ɪꜱ ɴᴏᴡ <#EEECF7>ᴜɴꜰʀᴏᴢᴇɴ</#EEECF7><#9691AB>."
+freeze-all-frozen:    "{prefix}<#9691AB><#EEECF7>{count}</#EEECF7> <#9691AB>ʙᴏᴛ(ꜱ) ᴀʀᴇ ɴᴏᴡ <#EEECF7>ꜰʀᴏᴢᴇɴ</#EEECF7><#9691AB>."
+freeze-all-unfrozen:  "{prefix}<#9691AB><#EEECF7>{count}</#EEECF7> <#9691AB>ʙᴏᴛ(ꜱ) ᴀʀᴇ ɴᴏᴡ <#EEECF7>ᴜɴꜰʀᴏᴢᴇɴ</#EEECF7><#9691AB>."
+sneak-usage:          "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp sneak <bot> [on|off|toggle]</#A78BFA><#9691AB>."
+sneak-not-found:      "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+sneak-bot-offline:    "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ʜᴀꜱ ɴᴏ ᴀᴄᴛɪᴠᴇ ᴘʟᴀʏᴇʀ ʙᴏᴅʏ."
+sneak-enabled:        "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA> <#9691AB>ɪꜱ ɴᴏᴡ <#EEECF7>ꜱɴᴇᴀᴋɪɴɢ</#EEECF7><#9691AB>."
+sneak-disabled:       "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA> <#9691AB>ɪꜱ <#EEECF7>ɴᴏ ʟᴏɴɢᴇʀ ꜱɴᴇᴀᴋɪɴɢ</#EEECF7><#9691AB>."
+
+# ───────────────────────────────────────────────────────────────────────────────
+#  15.6 · FIND COMMAND
+# ───────────────────────────────────────────────────────────────────────────────
+find-usage:           "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp find <bot> <block> [--radius <n>] [--count <n>] [--prefer-visible]</#A78BFA><#9691AB> | <#A78BFA>/fpp find <bot> --stop</#A78BFA><#9691AB>."
+find-not-found:       "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+find-bot-offline:     "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ʜᴀꜱ ɴᴏ ᴀᴄᴛɪᴠᴇ ᴘʟᴀʏᴇʀ ʙᴏᴅʏ."
+find-invalid-block:   "{prefix}<#FF6A5C><#EEECF7>{block}</#EEECF7><#FF6A5C> ɪꜱ ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ ʙʟᴏᴄᴋ ᴛʏᴘᴇ."
+find-invalid-radius:  "{prefix}<#FF6A5C><#EEECF7>{value}</#EEECF7><#FF6A5C> ɪꜱ ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ ʀᴀᴅɪᴜꜱ."
+find-invalid-count:   "{prefix}<#FF6A5C><#EEECF7>{value}</#EEECF7><#FF6A5C> ɪꜱ ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ ᴄᴏᴜɴᴛ."
+find-started:         "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ꜱᴇᴀʀᴄʜɪɴɢ ꜰᴏʀ <#EEECF7>{block}</#EEECF7><#9691AB> ᴡɪᴛʜɪɴ <#EEECF7>{radius}</#EEECF7><#9691AB> ʙʟᴏᴄᴋꜱ <#5F5B73>(<#EEECF7>{count}</#EEECF7> ᴛᴀʀɢᴇᴛ<#5F5B73>)<#9691AB>."
+find-stopped:         "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴏᴘᴘᴇᴅ ꜱᴇᴀʀᴄʜɪɴɢ."
+find-stopped-all:     "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴀʟʟ ʙᴏᴛꜱ ꜰʀᴏᴍ ꜰɪɴᴅɪɴɢ."
+find-finished:        "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜰɪɴɪꜱʜᴇᴅ - ᴍɪɴᴇᴅ <#EEECF7>{count}</#EEECF7><#9691AB> <#EEECF7>{block}</#EEECF7><#9691AB> ʙʟᴏᴄᴋ(ꜱ)<#9691AB>."
+find-none-found:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ᴄᴏᴜʟᴅ ɴᴏᴛ ꜰɪɴᴅ ᴀɴʏ <#EEECF7>{block}</#EEECF7><#9691AB> ɴᴇᴀʀʙʏ."
+find-depositing:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ɪɴᴠᴇɴᴛᴏʀʏ ɪꜱ ꜰᴜʟʟ - ᴅᴇᴘᴏꜱɪᴛɪɴɢ ᴀᴛ <#EEECF7>{storage}</#EEECF7><#9691AB>, ᴡɪʟʟ ʀᴇꜱᴜᴍᴇ ᴀꜰᴛᴇʀ."
+find-scan-result:    "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴇᴇꜱ <#EEECF7>{count}</#EEECF7> <#A78BFA>{block}</#A78BFA><#9691AB> ᴡɪᴛʜɪɴ <#EEECF7>{radius}</#EEECF7><#9691AB> - ɴᴇᴀʀᴇꜱᴛ ᴀᴛ <#EEECF7>{x} {y} {z}</#EEECF7> <#5F5B73>({hazards} ɴᴇᴀʀ ʟᴀᴠᴀ)"
+find-scan-none:      "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ᴄᴀɴ'ᴛ ꜱᴇᴇ ᴀɴʏ <#A78BFA>{block}</#A78BFA><#9691AB> ᴡɪᴛʜɪɴ <#EEECF7>{radius}</#EEECF7><#9691AB> (ʙᴜʀɪᴇᴅ ʙʟᴏᴄᴋꜱ ᴀʀᴇ ɴᴏᴛ ᴅᴇᴛᴇᴄᴛᴇᴅ)."
+clear-usage: "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp clear <bot> [--chunk [cx cz] | --area x1 y1 z1 x2 y2 z2 | --selection | --radius n] [--top y] [--bottom y | --depth n] [--keep blocks] [--trash [blocks]] [--containers] [--tunnel] [--no-build] [--no-seal]</#A78BFA><#9691AB> | <#A78BFA>/fpp clear <bot> --status|--stop</#A78BFA><#9691AB>."
+clear-not-found: "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+clear-bot-offline: "{prefix}<#A78BFA>{name}</#A78BFA><#FF6A5C> ʜᴀꜱ ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴅʏ."
+clear-started: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴀʀᴛᴇᴅ ᴄʟᴇᴀʀɪɴɢ <#EEECF7>{cells}</#EEECF7><#9691AB> ʙʟᴏᴄᴋꜱ (<#EEECF7>{layers}</#EEECF7><#9691AB> ʟᴀʏᴇʀꜱ, y <#EEECF7>{top}</#EEECF7><#9691AB>→<#EEECF7>{bottom}</#EEECF7><#9691AB>, x {x1}..{x2}, z {z1}..{z2})."
+clear-layer-done: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ꜰɪɴɪꜱʜᴇᴅ ʟᴀʏᴇʀ <#EEECF7>{layer}</#EEECF7><#9691AB> - <#EEECF7>{mined}</#EEECF7><#9691AB> ʙʟᴏᴄᴋꜱ ᴍɪɴᴇᴅ."
+clear-finished: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ꜰɪɴɪꜱʜᴇᴅ ᴄʟᴇᴀʀɪɴɢ: <#EEECF7>{mined}</#EEECF7><#9691AB> ʙʟᴏᴄᴋꜱ, <#EEECF7>{layers}</#EEECF7><#9691AB> ʟᴀʏᴇʀꜱ, {skipped} ꜱᴋɪᴘᴘᴇᴅ, {sealed} ꜱᴇᴀʟᴇᴅ, {trashed} ᴅɪꜱᴄᴀʀᴅᴇᴅ."
+clear-ended: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ᴇɴᴅᴇᴅ ᴛʜᴇ ᴄʟᴇᴀʀ ᴇᴀʀʟʏ: <#EEECF7>{mined}</#EEECF7><#9691AB> ʙʟᴏᴄᴋꜱ, <#EEECF7>{layers}</#EEECF7><#9691AB> ʟᴀʏᴇʀꜱ, {skipped} ꜱᴋɪᴘᴘᴇᴅ."
+clear-stopped: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴏᴘᴘᴇᴅ ᴄʟᴇᴀʀɪɴɢ."
+clear-stopped-all: "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴀʟʟ ᴄʟᴇᴀʀ ᴊᴏʙꜱ."
+clear-stuck: "{prefix}<#FF6A5C>{name}</#FF6A5C><#9691AB> ɪꜱ ꜱᴛᴜᴄᴋ - ʀᴇ-ᴀɴᴄʜᴏʀɪɴɢ ᴀɴᴅ ʙᴜɪʟᴅɪɴɢ ᴜᴘ ɪꜰ ɴᴇᴇᴅᴇᴅ."
+clear-gave-up: "{prefix}<#FF6A5C>{name}</#FF6A5C><#9691AB> ɢᴀᴠᴇ ᴜᴘ - ᴛᴏᴏ ᴍᴀɴʏ ꜱᴛᴜᴄᴋ ʀᴇᴄᴏᴠᴇʀɪᴇꜱ."
+clear-inventory-full: "{prefix}<#FF6A5C>{name}</#FF6A5C><#9691AB>'ꜱ ɪɴᴠᴇɴᴛᴏʀʏ ɪꜱ ꜰᴜʟʟ ᴀɴᴅ ɴᴏ ꜱᴛᴏʀᴀɢᴇ ɪꜱ ᴀᴠᴀɪʟᴀʙʟᴇ - ꜱᴛᴏᴘᴘᴇᴅ. ᴜꜱᴇ --trash ᴏʀ ʀᴇɢɪꜱᴛᴇʀ ᴀ ꜱᴛᴏʀᴀɢᴇ."
+clear-no-entry: "{prefix}<#FF6A5C>{name}</#FF6A5C><#9691AB> ᴄᴀɴ'ᴛ ꜰɪɴᴅ ᴀ ᴡᴀʏ ɪɴᴛᴏ ᴛʜᴇ ᴀʀᴇᴀ. ᴛʀʏ --tunnel."
+clear-invalid-area: "{prefix}<#FF6A5C>ᴛʜᴀᴛ ᴀʀᴇᴀ ʜᴀꜱ ɴᴏ ᴠᴀʟɪᴅ ʜᴇɪɢʜᴛ ʀᴀɴɢᴇ."
+clear-too-large: "{prefix}<#FF6A5C>ᴛʜᴀᴛ ᴀʀᴇᴀ ɪꜱ <#EEECF7>{cells}</#EEECF7><#FF6A5C> ʙʟᴏᴄᴋꜱ - ᴍᴀx ɪꜱ <#EEECF7>{max}</#EEECF7><#FF6A5C>."
+clear-not-loaded: "{prefix}<#FF6A5C>ᴄʜᴜɴᴋ <#EEECF7>{x},{z}</#EEECF7><#FF6A5C> ɪꜱ ɴᴏᴛ ʟᴏᴀᴅᴇᴅ."
+clear-no-selection: "{prefix}<#FF6A5C>ɴᴏ ᴡᴏʀʟᴅᴇᴅɪᴛ ꜱᴇʟᴇᴄᴛɪᴏɴ ꜰᴏᴜɴᴅ ɪɴ ᴛʜɪꜱ ᴡᴏʀʟᴅ."
+clear-status: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ʟᴀʏᴇʀ <#EEECF7>{layer}</#EEECF7><#9691AB> ({done}/{total}), <#EEECF7>{mined}</#EEECF7><#9691AB> ᴍɪɴᴇᴅ, {left} ʟᴇꜰᴛ ɪɴ ʟᴀʏᴇʀ, {skipped} ꜱᴋɪᴘᴘᴇᴅ."
+clear-status-idle: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ɴᴏᴛ ᴄʟᴇᴀʀɪɴɢ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  15.5 · STORAGE COMMAND
+# ═════════════════════════════════════════════════════════════════════════════
+
+storage-usage:         "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp storage <bot> [name|--list|--remove <name>|--clear]</#A78BFA><#9691AB>. ʟᴏᴏᴋ ᴀᴛ ᴀ ᴄᴏɴꜱᴏʟᴇ ʙʟᴏᴄᴋ ᴛᴏ ꜱᴇᴛ ᴀ ꜱᴛᴏʀᴀɢᴇ."
+storage-bot-not-found: "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+storage-look-at-container: "{prefix}<#FF6A5C>ʟᴏᴏᴋ ᴀᴛ ᴀ ꜱᴛᴏʀᴀɢᴇ ʙʟᴏᴄᴋ ꜰɪʀꜱᴛ."
+storage-invalid-block: "{prefix}<#FF6A5C><#EEECF7>{block}</#EEECF7><#FF6A5C> ɪꜱ ɴᴏᴛ ᴀ ꜱᴛᴏʀᴀɢᴇ ʙʟᴏᴄᴋ."
+storage-set:           "{prefix}<#9691AB>ꜱᴇᴛ ꜱᴛᴏʀᴀɢᴇ <#EEECF7>{storage}</#EEECF7><#9691AB> ꜰᴏʀ <#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴇᴛ ᴛᴏ <#EEECF7>{block}</#EEECF7><#9691AB> ᴀᴛ <#EEECF7>{x}</#EEECF7><#5F5B73>,</#5F5B73><#EEECF7>{y}</#EEECF7><#5F5B73>,</#5F5B73><#EEECF7>{z}</#EEECF7><#9691AB>."
+storage-list-header:   "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ʜᴀꜱ <#EEECF7>{count}</#EEECF7><#9691AB> ꜱᴛᴏʀᴀɢᴇ(ꜱ)<#5F5B73>:"
+storage-list-entry:    "  <#5F5B73>{index}<#9691AB>. <#EEECF7>{storage}<#9691AB> <#5F5B73>→ <#9691AB><#EEECF7>{world}</#EEECF7> <#5F5B73>[<#EEECF7>{x}</#EEECF7><#5F5B73>,<#EEECF7>{y}</#EEECF7><#5F5B73>,<#EEECF7>{z}</#EEECF7><#5F5B73>]"
+storage-list-empty:    "{prefix}<#9691AB>ɴᴏ ꜱᴛᴏʀᴀɢᴇꜱ ꜱᴇᴛ ꜰᴏʀ <#A78BFA>{name}</#A78BFA><#9691AB>. ᴜꜱᴇ <#EEECF7>/fpp storage {name}<#9691AB> ᴡʜɪʟᴇ ʟᴏᴏᴋɪɴɢ ᴀᴛ ᴀ ᴄᴏɴᴛᴀɪɴᴇʀ."
+storage-removed:       "{prefix}<#9691AB>ꜱᴛᴏʀᴀɢᴇ <#EEECF7>{storage}</#EEECF7><#9691AB> ʀᴇᴍᴏᴠᴇᴅ ꜰʀᴏᴍ <#A78BFA>{name}</#A78BFA><#9691AB>."
+storage-not-found:     "{prefix}<#FF6A5C>ꜱᴛᴏʀᴀɢᴇ <#EEECF7>{storage}</#EEECF7><#FF6A5C> ɴᴏᴛ ꜰᴏᴜɴᴅ ꜰᴏʀ <#A78BFA>{name}</#A78BFA><#FF6A5C>."
+storage-cleared:       "{prefix}<#9691AB>ᴄʟᴇᴀʀᴇᴅ <#EEECF7>{count}</#EEECF7><#9691AB> ꜱᴛᴏʀᴀɢᴇ(ꜱ) ꜰʀᴏᴍ <#A78BFA>{name}</#A78BFA><#9691AB>."
+storage-remove-usage:  "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp storage {name} --remove <storage_name></#A78BFA><#9691AB>."
+storage-none-enabled:  "{prefix}<#FF6A5C>ɴᴏ ᴇɴᴀʙʟᴇᴅ ꜱᴛᴏʀᴀɢᴇ ꜰᴏᴜɴᴅ."
+# {name} - bot display name  |  {storage} - storage point name
+storage-walking:       "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ᴡᴀʟᴋɪɴɢ ᴛᴏ ꜱᴛᴏʀᴀɢᴇ <#EEECF7>{storage}</#EEECF7><#9691AB>."
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  16a · SETOWNER / SAVE / BULK TASKS
+# ═════════════════════════════════════════════════════════════════════════════
+
+setowner-usage:     "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp setowner <bot> <player></#A78BFA><#9691AB>."
+setowner-not-found: "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+# {name} - bot name  |  {player} - new owner name
+setowner-success:   "{prefix}<#9691AB>ᴏᴡɴᴇʀ ᴏꜰ <#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴇᴛ ᴛᴏ <#EEECF7>{player}</#EEECF7><#9691AB>."
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  RENAME
+# ═════════════════════════════════════════════════════════════════════════════
+rename-usage:       "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp rename <bot> <new name></#A78BFA><#9691AB>."
+rename-not-found:   "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+rename-invalid:     "{prefix}<#FF6A5C>ᴛʜᴀᴛ ɴᴀᴍᴇ ɪꜱ ᴇᴍᴘᴛʏ ᴏʀ ɪɴᴠᴀʟɪᴅ."
+# {max} - maximum visible characters
+rename-too-long:    "{prefix}<#FF6A5C>ɴᴀᴍᴇ ɪꜱ ᴛᴏᴏ ʟᴏɴɢ <#9691AB>(ᴍᴀx <#EEECF7>{max}</#EEECF7> ᴄʜᴀʀᴀᴄᴛᴇʀꜱ)<#FF6A5C>."
+# {name} - bot login name  |  {display} - new display name
+rename-success:     "{prefix}<#9691AB>ʀᴇɴᴀᴍᴇᴅ <#A78BFA>{name}</#A78BFA><#9691AB> ᴛᴏ <#EEECF7>{display}</#EEECF7><#9691AB>."
+
+save-disabled:      "{prefix}<#FF6A5C>ᴘᴇʀꜱɪꜱᴛᴇɴᴄᴇ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ ɪɴ <#EEECF7>config.yml<#FF6A5C>."
+save-unavailable:   "{prefix}<#FF6A5C>ʙᴏᴛ ᴘᴇʀꜱɪꜱᴛᴇɴᴄᴇ ɪꜱ ɴᴏᴛ ᴀᴠᴀɪʟᴀʙʟᴇ."
+# {count} - bots being saved
+save-started:       "{prefix}<#9691AB>ꜱᴀᴠɪɴɢ <#A78BFA>{count}</#A78BFA><#9691AB> ᴀᴄᴛɪᴠᴇ ʙᴏᴛ(ꜱ)."
+
+# {count} - bots the bulk task was dispatched to (e.g. /fpp mine all)
+task-dispatched:    "{prefix}<#9691AB>ᴛᴀꜱᴋ ᴅɪꜱᴘᴀᴛᴄʜᴇᴅ ᴛᴏ <#A78BFA>{count}</#A78BFA><#9691AB> ʙᴏᴛ(ꜱ)."
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  15.7 · LEFT-CLICK COMMAND
+# ═════════════════════════════════════════════════════════════════════════════
+
+left-click-usage:        "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp left-click <bot> [--once|--repeat|--hold|--stop]</#A78BFA><#9691AB>."
+left-click-not-found:    "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+left-click-bot-offline:  "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ʜᴀꜱ ɴᴏ ᴀᴄᴛɪᴠᴇ ᴘʟᴀʏᴇʀ ʙᴏᴅʏ."
+left-click-walking:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ᴡᴀʟᴋɪɴɢ ᴛᴏ ᴄʟɪᴄᴋ ꜱᴘᴏᴛ..."
+left-click-started:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴀʀᴛᴇᴅ ʟᴇꜰᴛ-ᴄʟɪᴄᴋɪɴɢ."
+left-click-started-once: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ʟᴇꜰᴛ-ᴄʟɪᴄᴋɪɴɢ ᴏɴᴄᴇ..."
+left-click-started-repeat: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ʟᴇꜰᴛ-ᴄʟɪᴄᴋɪɴɢ ʀᴇᴘᴇᴀᴛᴇᴅʟʏ..."
+left-click-started-hold: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ʜᴏʟᴅɪɴɢ ʟᴇꜰᴛ-ᴄʟɪᴄᴋ..."
+left-click-stopped:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴏᴘᴘᴇᴅ ʟᴇꜰᴛ-ᴄʟɪᴄᴋɪɴɢ."
+left-click-stopped-all:  "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴀʟʟ ʙᴏᴛꜱ ꜰʀᴏᴍ ʟᴇꜰᴛ-ᴄʟɪᴄᴋɪɴɢ."
+left-click-look-at-target:  "{prefix}<#FF6A5C>ʟᴏᴏᴋ ᴀᴛ ᴀ ʙʟᴏᴄᴋ ᴏʀ ᴇɴᴛɪᴛʏ ꜰɪʀꜱᴛ."
+left-click-no-path:         "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ᴄᴏᴜʟᴅ ɴᴏᴛ ꜰɪɴᴅ ᴀ ᴘᴀᴛʜ ᴛᴏ ᴛʜᴇ ᴛᴀʀɢᴇᴛ."
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  15.8 · RIGHT-CLICK COMMAND
+# ═════════════════════════════════════════════════════════════════════════════
+
+right-click-usage:        "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp right-click <bot> [--once|--repeat|--hold|--stop]</#A78BFA><#9691AB>."
+right-click-not-found:    "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+right-click-bot-offline:  "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ʜᴀꜱ ɴᴏ ᴀᴄᴛɪᴠᴇ ᴘʟᴀʏᴇʀ ʙᴏᴅʏ."
+right-click-walking:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ᴡᴀʟᴋɪɴɢ ᴛᴏ ᴄʟɪᴄᴋ ꜱᴘᴏᴛ..."
+right-click-started:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴀʀᴛᴇᴅ ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ."
+right-click-started-once: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ ᴏɴᴄᴇ..."
+right-click-started-repeat: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ ʀᴇᴘᴇᴀᴛᴇᴅʟʏ..."
+right-click-started-hold: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ʜᴏʟᴅɪɴɢ ʀɪɢʜᴛ-ᴄʟɪᴄᴋ..."
+right-click-stopped:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴏᴘᴘᴇᴅ ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ."
+right-click-stopped-all:  "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴀʟʟ ʙᴏᴛꜱ ꜰʀᴏᴍ ʀɪɢʜᴛ-ᴄʟɪᴄᴋɪɴɢ."
+right-click-look-at-target:  "{prefix}<#FF6A5C>ʟᴏᴏᴋ ᴀᴛ ᴀ ʙʟᴏᴄᴋ ᴏʀ ᴇɴᴛɪᴛʏ ꜰɪʀꜱᴛ."
+right-click-no-path:         "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ᴄᴏᴜʟᴅ ɴᴏᴛ ꜰɪɴᴅ ᴀ ᴘᴀᴛʜ ᴛᴏ ᴛʜᴇ ᴛᴀʀɢᴇᴛ."
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  17 · UPDATE CHECKER
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {current} - installed version  |  {latest} - latest available version
+update-available:  "<#2A2735><st>━━━━━━━━━</st> <bold><#A78BFA>ᴜᴘᴅᴀᴛᴇ ᴀᴠᴀɪʟᴀʙʟᴇ</#A78BFA></bold> <#2A2735><st>━━━━━━━━━</st>\n  <#9691AB>Installed <#5F5B73>: <#EEECF7>v{current}\n  <#9691AB>Latest    <#5F5B73>: <#A78BFA>v{latest}</#A78BFA>\n  <#9691AB>Download  <#5F5B73>: <click:open_url:'https://modrinth.com/plugin/fake-player-plugin-fpp'><#A78BFA><underlined>Modrinth</underlined></#A78BFA></click><#9691AB>, <click:open_url:'https://hangar.papermc.io/Pepe-tf/FakePlayerPlugin'><#A78BFA><underlined>PaperMC</underlined></#A78BFA></click><#9691AB>, <click:open_url:'https://builtbybit.com/resources/fake-player-plugin.98704/'><#A78BFA><underlined>BuiltByBit</underlined></#A78BFA></click>\n<#2A2735><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>"
+update-beta:       "<#2A2735><st>━━━━━━━━━</st> <bold><#BAFF4F>ʙᴇᴛᴀ ᴠᴇʀꜱɪᴏɴ</#BAFF4F></bold> <#2A2735><st>━━━━━━━━━</st>\n  <#9691AB>Running   <#5F5B73>: <#BAFF4F>v{current}</#BAFF4F> <#5F5B73>(<#BAFF4F>ʙᴇᴛᴀ</#BAFF4F><#5F5B73>)\n  <#9691AB>Stable    <#5F5B73>: <#A78BFA>v{latest}</#A78BFA>\n  <#9691AB>Download  <#5F5B73>: <click:open_url:'https://modrinth.com/plugin/fake-player-plugin-fpp'><#A78BFA><underlined>Modrinth</underlined></#A78BFA></click><#9691AB>, <click:open_url:'https://hangar.papermc.io/Pepe-tf/FakePlayerPlugin'><#A78BFA><underlined>PaperMC</underlined></#A78BFA></click><#9691AB>, <click:open_url:'https://builtbybit.com/resources/fake-player-plugin.98704/'><#A78BFA><underlined>BuiltByBit</underlined></#A78BFA></click>\n<#2A2735><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>"
+update-up-to-date: "{prefix}<#BAFF4F>ᴘʟᴜɢɪɴ ɪꜱ ᴜᴘ ᴛᴏ ᴅᴀᴛᴇ</#BAFF4F> <#5F5B73>(<#A78BFA>v{current}</#A78BFA><#5F5B73>)"
+update-failed:     "{prefix}<#9691AB>ᴄᴏᴜʟᴅ ɴᴏᴛ ᴄʜᴇᴄᴋ ꜰᴏʀ ᴜᴘᴅᴀᴛᴇꜱ."
+update-checking:   "{prefix}<#9691AB>ᴄʜᴇᴄᴋɪɴɢ ᴍᴏᴅʀɪɴᴛʜ ꜰᴏʀ ᴜᴘᴅᴀᴛᴇꜱ..."
+update-busy:       "{prefix}<#9691AB>ᴀɴ ᴜᴘᴅᴀᴛᴇ ᴄʜᴇᴄᴋ ɪꜱ ᴀʟʀᴇᴀᴅʏ ʀᴜɴɴɪɴɢ."
+update-usage:      "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ: <#EEECF7>/fpp update [install]"
+update-staged:     "{prefix}<#A78BFA>v{latest}</#A78BFA><#9691AB> ɪꜱ ᴅᴏᴡɴʟᴏᴀᴅᴇᴅ ᴀɴᴅ ᴡɪʟʟ ʙᴇ ɪɴꜱᴛᴀʟʟᴇᴅ ᴏɴ ᴛʜᴇ ɴᴇxᴛ ʀᴇꜱᴛᴀʀᴛ <#5F5B73>(<#9691AB>ʀᴜɴɴɪɴɢ v{current}<#5F5B73>)"
+update-install-hint: "{prefix}<click:run_command:'/fpp update install'><#BAFF4F><underlined>ᴄʟɪᴄᴋ ʜᴇʀᴇ</underlined></#BAFF4F></click><#9691AB> ᴏʀ ʀᴜɴ <#EEECF7>/fpp update install<#9691AB> ᴛᴏ ɪɴꜱᴛᴀʟʟ v{latest} ᴏɴ ᴛʜᴇ ɴᴇxᴛ ʀᴇꜱᴛᴀʀᴛ."
+update-download-failed: "{prefix}<#FF6A5C>ᴄᴏᴜʟᴅ ɴᴏᴛ ᴅᴏᴡɴʟᴏᴀᴅ v{latest}. ꜱᴇᴇ ᴛʜᴇ ᴄᴏɴꜱᴏʟᴇ."
+# {mc} - this server's Minecraft version
+update-unsupported: "{prefix}<#A78BFA>v{latest}</#A78BFA><#9691AB> ɪꜱ ᴏᴜᴛ, ʙᴜᴛ ɪᴛ ᴅᴏᴇꜱ ɴᴏᴛ ꜱᴜᴘᴘᴏʀᴛ ᴍɪɴᴇᴄʀᴀꜰᴛ {mc} ʏᴇᴛ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  17 · VERSION COMPATIBILITY WARNING
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {version} - detected Minecraft version string (e.g. "1.22.0")
+# Shown to any sender who tries a /fpp sub-command on an unsupported MC version.
+version-unsupported: "{prefix}<#FF6A5C>ꜰᴀᴋᴇᴘʟᴀʏᴇʀᴘʟᴜɢɪɴ ɪꜱ <bold>ɴᴏᴛ ꜱᴜᴘᴘᴏʀᴛᴇᴅ</bold> ᴏɴ <#EEECF7>MC {version}<#FF6A5C>. ᴀʟʟ ᴄᴏᴍᴍᴀɴᴅꜱ ᴀʀᴇ ᴅɪꜱᴀʙʟᴇᴅ. <click:open_url:'https://discord.gg/Q9cd9frzRt'><#A78BFA><underlined>Discord</underlined></#A78BFA></click>"
+# Shown to ops / admins on join while the server runs an unsupported version.
+version-unsupported-admin: "<#2A2735><st>━━━━━━━━━</st> <bold><#FF6A5C>⚠ ᴜɴꜱᴜᴘᴘᴏʀᴛᴇᴅ ᴠᴇʀꜱɪᴏɴ ⚠</#FF6A5C></bold> <#2A2735><st>━━━━━━━━━</st>\n  <#FF6A5C>ꜰᴀᴋᴇᴘʟᴀʏᴇʀᴘʟᴜɢɪɴ ɪꜱ <bold>ɴᴏᴛ ꜱᴜᴘᴘᴏʀᴛᴇᴅ</bold> ᴏɴ <#EEECF7>MC {version}<#FF6A5C>. <#5F5B73>(ꜱᴜᴘᴘᴏʀᴛᴇᴅ: ᴜᴘ ᴛᴏ <#EEECF7>MC 1.21.11</#EEECF7>, ᴀɴᴅ <#EEECF7>26.1.x–26.4.x</#EEECF7>)\n  <#9691AB>ᴀʟʟ <#A78BFA>/fpp</#A78BFA><#9691AB> ᴄᴏᴍᴍᴀɴᴅꜱ ʜᴀᴠᴇ ʙᴇᴇɴ ᴅɪꜱᴀʙʟᴇᴅ ᴜɴᴛɪʟ ᴀɴ ᴜᴘᴅᴀᴛᴇ ɪꜱ ʀᴇʟᴇᴀꜱᴇᴅ.\n  <#9691AB>ɪꜰ ʏᴏᴜ ᴛʜɪɴᴋ ᴛʜɪꜱ ɪꜱ ᴀ ʙᴜɢ, ᴄᴏɴᴛᴀᴄᴛ ᴜꜱ: <click:open_url:'https://discord.gg/Q9cd9frzRt'><#A78BFA><underlined>Discord</underlined></#A78BFA></click><#9691AB>.\n<#2A2735><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>"
+# ═════════════════════════════════════════════════════════════════════════════
+#  22 · ATTACK COMMAND  (/fpp attack)
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name} - bot display name
+attack-usage:        "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp attack <bot|--all> [--stand|--chase] [--hostile|--any|--mobs <types>] [--ignore <types>] [--range <n>] [--priority nearest|lowest-health|highest-health|threat] [--once]</#A78BFA><#9691AB> | <#A78BFA>/fpp attack <bot> --status</#A78BFA><#9691AB> | <#A78BFA>/fpp attack --stop</#A78BFA><#9691AB>."
+attack-not-found:    "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+attack-bot-offline:  "{prefix}<#FF6A5C><#A78BFA>{name}</#A78BFA><#FF6A5C> ʜᴀꜱ ɴᴏ ᴀᴄᴛɪᴠᴇ ᴘʟᴀʏᴇʀ ʙᴏᴅʏ."
+attack-started:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴀʀᴛᴇᴅ ᴀᴛᴛᴀᴄᴋɪɴɢ ᴄᴏɴᴛɪɴᴜᴏᴜꜱʟʏ."
+attack-started-once: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ᴀᴛᴛᴀᴄᴋɪɴɢ ᴏɴᴄᴇ..."
+attack-stopped:      "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ꜱᴛᴏᴘᴘᴇᴅ ᴀᴛᴛᴀᴄᴋɪɴɢ."
+attack-stopped-all:  "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴀʟʟ ʙᴏᴛꜱ ꜰʀᴏᴍ ᴀᴛᴛᴀᴄᴋɪɴɢ."
+attack-no-bots:      "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛꜱ ꜰᴏᴜɴᴅ."
+attack-started-all:  "{prefix}<#9691AB><#A78BFA>{count}</#A78BFA><#9691AB> ʙᴏᴛꜱ ꜱᴛᴀʀᴛᴇᴅ ᴀᴛᴛᴀᴄᴋɪɴɢ."
+attack-started-config: "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ᴏɴ ᴅᴜᴛʏ <#5F5B73>•</#5F5B73> <#A78BFA>{mode}</#A78BFA><#9691AB>, ʀᴀɴɢᴇ <#A78BFA>{range}</#A78BFA><#9691AB>, ᴛᴀʀɢᴇᴛꜱ <#A78BFA>{targets}</#A78BFA><#9691AB>."
+attack-status-on:    "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ꜰɪɢʜᴛɪɴɢ <#5F5B73>•</#5F5B73> <#A78BFA>{mode}</#A78BFA><#9691AB>, ʀᴀɴɢᴇ <#A78BFA>{range}</#A78BFA><#9691AB>, ᴛᴀʀɢᴇᴛꜱ <#A78BFA>{targets}</#A78BFA><#9691AB>, ᴘʀɪᴏʀɪᴛʏ <#A78BFA>{priority}</#A78BFA><#9691AB>, ᴄᴜʀʀᴇɴᴛ ᴛᴀʀɢᴇᴛ <#A78BFA>{target}</#A78BFA><#9691AB>, ʜɪᴛꜱ <#A78BFA>{hits}</#A78BFA><#9691AB>."
+attack-status-off:   "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ɪꜱ ɴᴏᴛ ꜰɪɢʜᴛɪɴɢ."
+attack-unknown-mob:  "{prefix}<#FF6A5C>ᴜɴᴋɴᴏᴡɴ ᴍᴏʙ ᴛʏᴘᴇ <#A78BFA>{type}</#A78BFA><#FF6A5C>."
+attack-invalid-range: "{prefix}<#FF6A5C>ʀᴀɴɢᴇ ᴍᴜꜱᴛ ʙᴇ ʙᴇᴛᴡᴇᴇɴ 1 ᴀɴᴅ <#A78BFA>{max}</#A78BFA><#FF6A5C>."
+# ═════════════════════════════════════════════════════════════════════════════
+#  24 · STOP COMMAND  (/fpp stop)
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {name}  - bot display name
+# {count} - number of bots stopped
+# {tasks} - comma-separated list of task names that were stopped
+
+stop-usage:       "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp stop [<bot>|all]</#A78BFA><#9691AB>."
+stop-not-found:   "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴅᴏᴇꜱ ɴᴏᴛ ᴇxɪꜱᴛ."
+stop-done:        "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ <#A78BFA>{tasks}</#A78BFA><#9691AB> ꜰᴏʀ <#A78BFA>{name}</#A78BFA><#9691AB>."
+stop-nothing:     "{prefix}<#9691AB><#A78BFA>{name}</#A78BFA><#9691AB> ʜᴀᴅ ɴᴏ ᴀᴄᴛɪᴠᴇ ᴛᴀꜱᴋꜱ."
+stop-all-done:    "{prefix}<#9691AB>ꜱᴛᴏᴘᴘᴇᴅ ᴀʟʟ ᴛᴀꜱᴋꜱ ᴀᴄʀᴏꜱꜱ <#A78BFA>{count}</#A78BFA><#9691AB> ʙᴏᴛ(ꜱ)."
+stop-all-nothing: "{prefix}<#9691AB>ɴᴏ ᴀᴄᴛɪᴠᴇ ᴛᴀꜱᴋꜱ ꜰᴏᴜɴᴅ."
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  25 · PERF COMMAND  (/fpp perf)
+# ═════════════════════════════════════════════════════════════════════════════
+
+# {provider} - metrics provider name (spark, builtin)
+perf-provider: "{prefix}<#9691AB>ᴘʀᴏᴠɪᴅᴇʀ: <#A78BFA>{provider}</#A78BFA><#9691AB>."
+
+# {status} - enabled/disabled
+perf-monitor-status: "{prefix}<#9691AB>ʙᴀᴄᴋɢʀᴏᴜɴᴅ ᴍᴏɴɪᴛᴏʀ: <#A78BFA>{status}</#A78BFA><#9691AB>."
+
+# {tps}, {mspt}, {cpu_process}, {cpu_system}, {memory_used}, {memory_committed}
+# {players}, {bots}, {entities}, {score}, {health}
+perf-top-header: "<#2A2735><st>━━━━━</st> <#A78BFA><bold>ꜰᴘᴘ ᴘᴇʀꜰᴏʀᴍᴀɴᴄᴇ</#A78BFA> <#2A2735><st>━━━━━</st>"
+perf-top-tps:      "  <#9691AB>ᴛᴘꜱ: <#A78BFA>{tps}</#A78BFA>"
+perf-top-mspt:     "  <#9691AB>ᴍꜱᴘᴛ: <#A78BFA>{mspt}</#A78BFA> <#5F5B73>(ᴘ95 <#A78BFA>{mspt95}</#A78BFA><#5F5B73>)"
+perf-top-cpu:      "  <#9691AB>ᴄᴘᴜ: ᴘʀᴏᴄᴇꜱꜱ <#A78BFA>{cpu_process}%</#A78BFA><#9691AB>, ꜱʏꜱᴛᴇᴍ <#A78BFA>{cpu_system}%</#A78BFA>"
+perf-top-gc:       "  <#9691AB>ɢᴄ: ᴀᴠɢ <#A78BFA>{gc_time}ᴍꜱ</#A78BFA><#9691AB>, ꜰʀᴇǫ <#A78BFA>{gc_freq}ᴍꜱ</#A78BFA>"
+perf-top-memory:   "  <#9691AB>ᴍᴇᴍᴏʀʏ: <#A78BFA>{memory_used}ᴍʙ</#A78BFA><#9691AB> / <#A78BFA>{memory_committed}ᴍʙ</#A78BFA>"
+perf-top-world:    "  <#9691AB>ᴘʟᴀʏᴇʀꜱ: <#A78BFA>{players}</#A78BFA><#9691AB> | ʙᴏᴛꜱ: <#A78BFA>{bots}</#A78BFA><#9691AB> | ᴇɴᴛɪᴛɪᴇꜱ: <#A78BFA>{entities}</#A78BFA>"
+perf-top-score:    "  <#9691AB>ꜱᴄᴏʀᴇ: <#A78BFA>{score}/100</#A78BFA> <#9691AB>(<#A78BFA>{health}</#A78BFA><#9691AB>)"
+perf-top-footer:   "<#2A2735><st>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</st>"
+
+# {minutes}, {samples}, {avg_tps}, {min_tps}, {max_tps}, {avg_mspt}, {min_mspt}, {max_mspt}, {avg_cpu}
+perf-history: "{prefix}<#9691AB>ʟᴀꜱᴛ <#A78BFA>{minutes}</#A78BFA><#9691AB>ᴍ (<#A78BFA>{samples}</#A78BFA><#9691AB> ꜱᴀᴍᴘʟᴇꜱ): ᴛᴘꜱ <#A78BFA>{min_tps}</#A78BFA><#5F5B73>-<#A78BFA>{max_tps}</#A78BFA><#9691AB> ᴀᴠɢ <#A78BFA>{avg_tps}</#A78BFA><#9691AB>; ᴍꜱᴘᴛ <#A78BFA>{min_mspt}</#A78BFA><#5F5B73>-<#A78BFA>{max_mspt}</#A78BFA><#9691AB> ᴀᴠɢ <#A78BFA>{avg_mspt}</#A78BFA><#9691AB>; ᴄᴘᴜ ᴀᴠɢ <#A78BFA>{avg_cpu}%</#A78BFA><#9691AB>."
+
+# Spark subcommand
+perf-spark-started: "{prefix}<#9691AB>ꜱᴛᴀʀᴛᴇᴅ ꜱᴘᴀʀᴋ ᴘʀᴏꜰɪʟᴇʀ ꜰᴏʀ <#A78BFA>{seconds}</#A78BFA><#9691AB>ꜱ. ᴀ ʟɪɴᴋ ᴡɪʟʟ ʙᴇ ᴘʀɪɴᴛᴇᴅ ᴛᴏ ᴄᴏɴꜱᴏʟᴇ."
+perf-spark-disabled: "{prefix}<#FF6A5C>ꜱᴘᴀʀᴋ ᴘʀᴏꜰɪʟᴇʀ ɪɴᴛᴇɢʀᴀᴛɪᴏɴ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ ɪɴ <#EEECF7>config.yml<#FF6A5C>."
+perf-spark-missing: "{prefix}<#FF6A5C>ꜱᴘᴀʀᴋ ɪꜱ ɴᴏᴛ ɪɴꜱᴛᴀʟʟᴇᴅ. <#9691AB>ᴅᴏᴡɴʟᴏᴀᴅ ꜰʀᴏᴍ <click:open_url:'https://spark.lucko.me/'><#A78BFA><underlined>spark.lucko.me</underlined></#A78BFA></click><#9691AB>."
+perf-spark-manual: "{prefix}<#9691AB>ʀᴜɴ ᴍᴀɴᴜᴀʟʟʏ: <#A78BFA>/spark profiler --thread \"Server Thread\" --timeout {seconds}</#A78BFA>"
+
+# Generic usage / status
+perf-usage: "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp perf [check|top|report|report stop|history|spark]</#A78BFA><#9691AB>."
+perf-disabled: "{prefix}<#FF6A5C>ᴘᴇʀꜰᴏʀᴍᴀɴᴄᴇ ᴍᴏɴɪᴛᴏʀɪɴɢ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ ɪɴ <#EEECF7>config.yml<#FF6A5C>."
+
+# Benchmark session
+# {minutes}
+perf-benchmark-started: "{prefix}<#9691AB>ʙᴇɴᴄʜᴍᴀʀᴋ ꜱᴛᴀʀᴛᴇᴅ ꜰᴏʀ <#A78BFA>{minutes}</#A78BFA><#9691AB> ᴍɪɴᴜᴛᴇ(ꜱ). ᴅᴏ ʏᴏᴜʀ ꜰᴘᴘ ꜱᴛʀᴇꜱꜱ ᴛᴇꜱᴛ ɴᴏᴡ. ᴜꜱᴇ <#A78BFA>/fpp perf report stop</#A78BFA><#9691AB> ᴛᴏ ꜰɪɴɪꜱʜ ᴇᴀʀʟʏ."
+# {remaining}
+perf-benchmark-reminder: "{prefix}<#9691AB>ʙᴇɴᴄʜᴍᴀʀᴋ ʀᴜɴɴɪɴɢ - <#A78BFA>{remaining}</#A78BFA><#9691AB> ᴍɪɴᴜᴛᴇ(ꜱ) ʀᴇᴍᴀɪɴɪɴɢ."
+# {file}
+perf-benchmark-done: "{prefix}<#9691AB>ʙᴇɴᴄʜᴍᴀʀᴋ ꜰɪɴɪꜱʜᴇᴅ. ꜰᴜʟʟ ʀᴇᴘᴏʀᴛ ꜱᴀᴠᴇᴅ ᴛᴏ <#A78BFA>{file}</#A78BFA><#9691AB>."
+perf-benchmark-already: "{prefix}<#FF6A5C>ᴀ ʙᴇɴᴄʜᴍᴀʀᴋ ɪꜱ ᴀʟʀᴇᴀᴅʏ ʀᴜɴɴɪɴɢ. ᴜꜱᴇ <#A78BFA>/fpp perf report stop</#A78BFA><#9691AB> ᴛᴏ ꜰɪɴɪꜱʜ ɪᴛ ᴇᴀʀʟʏ."
+perf-benchmark-none: "{prefix}<#FF6A5C>ɴᴏ ʙᴇɴᴄʜᴍᴀʀᴋ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ ʀᴜɴɴɪɴɢ."
+perf-benchmark-no-profiler: "{prefix}<#FF6A5C>ʙᴜɪʟᴛ-ɪɴ ᴘʀᴏꜰɪʟᴇʀ ɪꜱ ɴᴏᴛ ᴀᴠᴀɪʟᴀʙʟᴇ."
+
+# ───────────────────────────────────────────────────────────────────────────────
+#  PATHFINDING DEBUG (chat) - sent to whoever has the particle path-debug view on
+#  for a given bot (per-bot toggle, or the global "Show All Paths" GUI toggle).
+# ───────────────────────────────────────────────────────────────────────────────
+# {name}
+pathdebug-no-path:      "{prefix}<#FF6A5C>[ᴘᴀᴛʜ] <#A78BFA>{name}</#A78BFA><#FF6A5C> ɴᴏ ᴘᴀᴛʜ ꜰᴏᴜɴᴅ ᴛᴏ ᴛᴀʀɢᴇᴛ - ɢɪᴠɪɴɢ ᴜᴘ."
+# {name}, {cycle} - which stuck→recalculate cycle this is (see pathfinding.max-stuck-cycles)
+pathdebug-stuck:        "{prefix}<#BAFF4F>[ᴘᴀᴛʜ] <#A78BFA>{name}</#A78BFA><#BAFF4F> ꜱᴛᴜᴄᴋ - ʀᴇᴄᴀʟᴄᴜʟᴀᴛɪɴɢ ʀᴏᴜᴛᴇ <#EEECF7>({cycle})</#EEECF7><#BAFF4F>."
+# {name} - every stuck→recalculate cycle came back with zero real progress; giving up entirely
+pathdebug-unreachable:  "{prefix}<#FF6A5C>[ᴘᴀᴛʜ] <#A78BFA>{name}</#A78BFA><#FF6A5C> ᴋᴇᴇᴘꜱ ɢᴇᴛᴛɪɴɢ ꜱᴛᴜᴄᴋ ᴏɴ ᴛʜᴇ ꜱᴀᴍᴇ ʀᴏᴜᴛᴇ - ᴛᴀʀɢᴇᴛ ʟᴏᴏᴋꜱ ᴜɴʀᴇᴀᴄʜᴀʙʟᴇ, ᴀʙᴀɴᴅᴏɴɪɴɢ."
+# {name}
+pathdebug-watchdog:      "{prefix}<#FF6A5C>[ᴘᴀᴛʜ] <#A78BFA>{name}</#A78BFA><#FF6A5C> ɴᴀᴠɪɢᴀᴛɪᴏɴ ᴡᴀᴛᴄʜᴅᴏɢ ꜰɪʀᴇᴅ - ᴀʙᴀɴᴅᴏɴɪɴɢ ᴛᴀʀɢᴇᴛ (ᴛᴏᴏᴋ ᴛᴏᴏ ʟᴏɴɢ)."
+# {name}
+pathdebug-mine-stall:    "{prefix}<#BAFF4F>[ᴘᴀᴛʜ] <#A78BFA>{name}</#A78BFA><#BAFF4F> ᴍɪɴɪɴɢ ꜱᴛᴀʟʟᴇᴅ (ɴᴏ ᴘʀᴏɢʀᴇꜱꜱ) - ᴀʙᴀɴᴅᴏɴɪɴɢ ʙʟᴏᴄᴋ. ᴄʜᴇᴄᴋ ᴛᴏᴏʟ/ʜᴀʀᴅɴᴇꜱꜱ."
+
+# ───────────────────────────────────────────────────────────────────────────────
+#  ECONOMY / RENTAL - /fpp rent buy|extend|info|give|clear
+# ───────────────────────────────────────────────────────────────────────────────
+rent-usage: "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp rent [gui] | buy <hours> | extend <bot> <hours> | packages | package <id> [bot|--for <player>] | quote <hours> [--new] | info [bot] | auto <bot> <on [hours]|off> | list [player] | give <player> <bot|--new> <hours> | clear <bot></#A78BFA><#9691AB>."
+# {value}
+rent-invalid-hours: "{prefix}<#FF6A5C>'{value}' ɪꜱ ɴᴏᴛ ᴀ ᴠᴀʟɪᴅ ɴᴜᴍʙᴇʀ ᴏꜰ ʜᴏᴜʀꜱ."
+# {min}, {max}
+rent-hours-out-of-range: "{prefix}<#FF6A5C>ʜᴏᴜʀꜱ ᴍᴜꜱᴛ ʙᴇ ʙᴇᴛᴡᴇᴇɴ <#EEECF7>{min}</#EEECF7> ᴀɴᴅ <#EEECF7>{max}</#EEECF7><#FF6A5C>."
+# {limit}
+rent-limit-reached: "{prefix}<#FF6A5C>ʏᴏᴜ ᴀʟʀᴇᴀᴅʏ ʜᴀᴠᴇ ᴛʜᴇ ᴍᴀx ᴏꜰ <#EEECF7>{limit}</#EEECF7> ʀᴇɴᴛᴇᴅ ʙᴏᴛ(ꜱ)<#FF6A5C>."
+rent-economy-unavailable: "{prefix}<#FF6A5C>ɴᴏ ᴇᴄᴏɴᴏᴍʏ ᴘʟᴜɢɪɴ ɪꜱ ᴀᴠᴀɪʟᴀʙʟᴇ ʀɪɢʜᴛ ɴᴏᴡ - ʀᴇɴᴛɪɴɢ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ."
+# {cost}, {balance}
+rent-insufficient-funds: "{prefix}<#FF6A5C>ʏᴏᴜ ɴᴇᴇᴅ <#EEECF7>{cost}</#EEECF7> ʙᴜᴛ ᴏɴʟʏ ʜᴀᴠᴇ <#EEECF7>{balance}</#EEECF7><#FF6A5C>."
+rent-transaction-failed: "{prefix}<#FF6A5C>ᴛʜᴇ ᴇᴄᴏɴᴏᴍʏ ᴛʀᴀɴꜱᴀᴄᴛɪᴏɴ ꜰᴀɪʟᴇᴅ. ɴᴏᴛʜɪɴɢ ᴡᴀꜱ ᴄʜᴀʀɢᴇᴅ."
+rent-spawn-failed: "{prefix}<#FF6A5C>ᴄᴏᴜʟᴅ ɴᴏᴛ ꜱᴘᴀᴡɴ ᴀ ʙᴏᴛ ʀɪɢʜᴛ ɴᴏᴡ (ꜱᴇʀᴠᴇʀ ᴍᴀʏ ʙᴇ ᴀᴛ ɪᴛꜱ ʙᴏᴛ ᴄᴀᴘ). ʏᴏᴜ ᴡᴇʀᴇɴ'ᴛ ᴄʜᴀʀɢᴇᴅ."
+# {name}, {hours}, {cost}
+rent-bought: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ʀᴇɴᴛᴇᴅ ꜰᴏʀ <#EEECF7>{hours}ʜ</#EEECF7> <#9691AB>(<#EEECF7>{cost}</#EEECF7><#9691AB>)."
+# {name}
+rent-bot-not-found: "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+# {name}, {hours}, {cost}, {remaining}
+rent-extended: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ᴇxᴛᴇɴᴅᴇᴅ ʙʏ <#EEECF7>{hours}ʜ</#EEECF7> <#9691AB>(<#EEECF7>{cost}</#EEECF7><#9691AB>) - <#EEECF7>{remaining}</#EEECF7> <#9691AB>ʀᴇᴍᴀɪɴɪɴɢ."
+rent-info-none: "{prefix}<#9691AB>ʏᴏᴜ ʜᴀᴠᴇ ɴᴏ ʀᴇɴᴛᴇᴅ ʙᴏᴛꜱ."
+# {name}
+rent-info-permanent: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ɪꜱ ɴᴏᴛ ʀᴇɴᴛᴇᴅ - ɪᴛ ɴᴇᴠᴇʀ ᴇxᴘɪʀᴇꜱ."
+# {name}, {remaining}
+rent-info-line: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>- <#EEECF7>{remaining}</#EEECF7> <#9691AB>ʀᴇᴍᴀɪɴɪɴɢ."
+# {name}
+rent-player-not-found: "{prefix}<#FF6A5C>ɴᴏ ᴘʟᴀʏᴇʀ ꜰᴏᴜɴᴅ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+# {name}
+rent-give-needs-online: "{prefix}<#FF6A5C>{name} ᴍᴜꜱᴛ ʙᴇ ᴏɴʟɪɴᴇ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴀ ɴᴇᴡ ʀᴇɴᴛᴇᴅ ʙᴏᴛ."
+# {name}, {player}, {hours}
+rent-given: "{prefix}<#9691AB>ɢᴀᴠᴇ <#A78BFA>{player}</#A78BFA> <#EEECF7>{hours}ʜ</#EEECF7> <#9691AB>ᴏɴ <#A78BFA>{name}</#A78BFA><#9691AB>."
+# {name}, {hours}, {remaining} - sent to the receiving player
+rent-received: "{prefix}<#9691AB>ʏᴏᴜ ʀᴇᴄᴇɪᴠᴇᴅ <#EEECF7>{hours}ʜ</#EEECF7> <#9691AB>ᴏɴ <#A78BFA>{name}</#A78BFA><#9691AB> - <#EEECF7>{remaining}</#EEECF7> <#9691AB>ʀᴇᴍᴀɪɴɪɴɢ."
+# {name}
+rent-cleared: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ɪꜱ ɴᴏ ʟᴏɴɢᴇʀ ʀᴇɴᴛᴇᴅ - ɪᴛ ᴡɪʟʟ ɴᴇᴠᴇʀ ᴇxᴘɪʀᴇ."
+rent-cancelled: "{prefix}<#FF6A5C>ᴛʜᴇ ᴘᴜʀᴄʜᴀꜱᴇ ᴡᴀꜱ ᴄᴀɴᴄᴇʟʟᴇᴅ. ɴᴏᴛʜɪɴɢ ᴡᴀꜱ ᴄʜᴀʀɢᴇᴅ."
+rent-package-unknown: "{prefix}<#FF6A5C>ᴜɴᴋɴᴏᴡɴ ʀᴇɴᴛᴀʟ ᴘᴀᴄᴋᴀɢᴇ <#A78BFA>{id}</#A78BFA><#FF6A5C>."
+rent-package-denied: "{prefix}<#FF6A5C>ʏᴏᴜ ᴄᴀɴ'ᴛ ʙᴜʏ ᴛʜᴇ <#A78BFA>{id}</#A78BFA><#FF6A5C> ᴘᴀᴄᴋᴀɢᴇ."
+rent-packages-none: "{prefix}<#9691AB>ɴᴏ ʀᴇɴᴛᴀʟ ᴘᴀᴄᴋᴀɢᴇꜱ ᴀʀᴇ ᴄᴏɴꜰɪɢᴜʀᴇᴅ."
+rent-package-line: "{prefix}<#A78BFA>{id}</#A78BFA> <#5F5B73>•</#5F5B73> <#9691AB>{label}</#9691AB> <#5F5B73>•</#5F5B73> <#EEECF7>{hours}ʜ</#EEECF7> <#5F5B73>•</#5F5B73> <#EEECF7>{price}</#EEECF7>"
+rent-quote: "{prefix}<#9691AB>{hours}ʜ <#5F5B73>•</#5F5B73> <#EEECF7>{total}</#EEECF7> <#5F5B73>(ꜱʟᴏᴛ {slot} + ʜᴏᴜʀꜱ {rate}, <#A78BFA>{discount}%</#A78BFA> ᴏꜰꜰ)"
+rent-quote-free: "{prefix}<#9691AB>{hours}ʜ <#5F5B73>•</#5F5B73> <#BAFF4F>ꜰʀᴇᴇ</#BAFF4F> <#9691AB>(ʏᴏᴜ ʜᴏʟᴅ <#A78BFA>fpp.rent.free</#A78BFA><#9691AB>)."
+rent-auto-on: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ᴡɪʟʟ ᴀᴜᴛᴏ-ʀᴇɴᴇᴡ <#EEECF7>{hours}ʜ</#EEECF7> <#9691AB>ʙᴇꜰᴏʀᴇ ɪᴛ ᴇxᴘɪʀᴇꜱ."
+rent-auto-off: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ᴡɪʟʟ ɴᴏ ʟᴏɴɢᴇʀ ᴀᴜᴛᴏ-ʀᴇɴᴇᴡ."
+rent-auto-renewed: "{prefix}<#A78BFA>{name}</#A78BFA> <#9691AB>ᴀᴜᴛᴏ-ʀᴇɴᴇᴡᴇᴅ ʙʏ <#EEECF7>{hours}ʜ</#EEECF7> <#9691AB>(<#EEECF7>{cost}</#EEECF7><#9691AB>) - <#EEECF7>{remaining}</#EEECF7> <#9691AB>ʀᴇᴍᴀɪɴɪɴɢ."
+rent-auto-failed: "{prefix}<#FF6A5C>ᴄᴏᴜʟᴅ ɴᴏᴛ ᴀᴜᴛᴏ-ʀᴇɴᴇᴡ <#A78BFA>{name}</#A78BFA><#FF6A5C> - ɴᴏᴛ ᴇɴᴏᴜɢʜ ᴍᴏɴᴇʏ. ᴀᴜᴛᴏ-ʀᴇɴᴇᴡ ᴡᴀꜱ ᴛᴜʀɴᴇᴅ ᴏꜰꜰ."
+rent-list-line: "{prefix}<#A78BFA>{name}</#A78BFA> <#5F5B73>•</#5F5B73> <#9691AB>{owner}</#9691AB> <#5F5B73>•</#5F5B73> <#EEECF7>{remaining}</#EEECF7> <#5F5B73>•</#5F5B73> <#9691AB>ᴀᴜᴛᴏ {auto}</#9691AB>"
+# {name}, {minutes} - sent once, when a rented bot's time is running low
+rental-warning: "{prefix}<#BAFF4F>[ʀᴇɴᴛᴀʟ] <#A78BFA>{name}</#A78BFA><#BAFF4F> ʜᴀꜱ ᴏɴʟʏ <#EEECF7>{minutes}m</#EEECF7> <#BAFF4F>ᴏꜰ ʀᴇɴᴛᴇᴅ ᴛɪᴍᴇ ʟᴇꜰᴛ. ᴜꜱᴇ <#EEECF7>/fpp rent extend {name} <hours></#EEECF7> <#BAFF4F>ᴛᴏ ᴋᴇᴇᴘ ɪᴛ."
+# {name} - sent when a rented bot's time actually runs out and it despawns
+rental-expired: "{prefix}<#FF6A5C>[ʀᴇɴᴛᴀʟ] <#A78BFA>{name}</#A78BFA><#FF6A5C>'ꜱ ʀᴇɴᴛᴇᴅ ᴛɪᴍᴇ ʀᴀɴ ᴏᴜᴛ - ᴅᴇꜱᴘᴀᴡɴᴇᴅ."
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+#  26 · AUTH COMMAND  (/fpp auth - register/login against an installed login plugin)
+# ═════════════════════════════════════════════════════════════════════════════
+
+auth-usage: "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp auth on|off|status [bot]|reset <bot>|setpassword <bot> <password></#A78BFA><#9691AB>."
+auth-unavailable: "{prefix}<#FF6A5C>ᴀᴜᴛʜ ɪꜱɴ'ᴛ ᴀᴠᴀɪʟᴀʙʟᴇ ʀɪɢʜᴛ ɴᴏᴡ."
+auth-enabled: "{prefix}<#BAFF4F>ʙᴏᴛ ᴀᴜᴛᴏ-ʀᴇɢɪꜱᴛᴇʀ/ʟᴏɢɪɴ ᴇɴᴀʙʟᴇᴅ."
+auth-disabled: "{prefix}<#FF6A5C>ʙᴏᴛ ᴀᴜᴛᴏ-ʀᴇɢɪꜱᴛᴇʀ/ʟᴏɢɪɴ ᴅɪꜱᴀʙʟᴇᴅ."
+auth-status-on: "{prefix}<#9691AB>ʙᴏᴛ ᴀᴜᴛᴏ-ʀᴇɢɪꜱᴛᴇʀ/ʟᴏɢɪɴ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ <#BAFF4F>ᴏɴ<#9691AB>."
+auth-status-off: "{prefix}<#9691AB>ʙᴏᴛ ᴀᴜᴛᴏ-ʀᴇɢɪꜱᴛᴇʀ/ʟᴏɢɪɴ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ <#FF6A5C>ᴏꜰꜰ<#9691AB>."
+# {plugin} - detected login plugin name, or "none"
+auth-status-detected: "{prefix}<#9691AB>ᴅᴇᴛᴇᴄᴛᴇᴅ ʟᴏɢɪɴ ᴘʟᴜɢɪɴ<#9691AB>: <#EEECF7>{plugin}<#9691AB>."
+# {name} - bot name
+auth-bot-not-found: "{prefix}<#FF6A5C>ɴᴏ ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ɴᴀᴍᴇᴅ <#EEECF7>{name}<#FF6A5C>."
+auth-bot-status-known: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ʜᴀꜱ ᴀ ʀᴇᴍᴇᴍʙᴇʀᴇᴅ ᴘᴀꜱꜱᴡᴏʀᴅ ᴏɴ ʀᴇᴄᴏʀᴅ - ɪᴛ ᴡɪʟʟ <#BAFF4F>ʟᴏɢ ɪɴ<#9691AB> ᴏɴ ɪᴛꜱ ɴᴇxᴛ ᴊᴏɪɴ."
+auth-bot-status-unknown: "{prefix}<#A78BFA>{name}</#A78BFA><#9691AB> ʜᴀꜱ ɴᴏ ꜱᴛᴏʀᴇᴅ ᴘᴀꜱꜱᴡᴏʀᴅ - ɪᴛ ᴡɪʟʟ <#BAFF4F>ʀᴇɢɪꜱᴛᴇʀ<#9691AB> ꜰʀᴇꜱʜ ᴏɴ ɪᴛꜱ ɴᴇxᴛ ᴊᴏɪɴ."
+auth-reset: "{prefix}<#BAFF4F>ꜰᴏʀɢᴏᴛ<#9691AB> {name}'ꜱ ꜱᴛᴏʀᴇᴅ ᴘᴀꜱꜱᴡᴏʀᴅ - ɪᴛ ᴡɪʟʟ ʀᴇɢɪꜱᴛᴇʀ ᴀ ꜰʀᴇꜱʜ ᴏɴᴇ ᴏɴ ɪᴛꜱ ɴᴇxᴛ ᴊᴏɪɴ. ᴛʜɪꜱ ᴅᴏᴇꜱɴ'ᴛ ᴜɴʀᴇɢɪꜱᴛᴇʀ ɪᴛ ᴏɴ ᴛʜᴇ ʟᴏɢɪɴ ᴘʟᴜɢɪɴ'ꜱ ᴏᴡɴ ꜱɪᴅᴇ."
+auth-setpassword-usage: "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ<#9691AB>: <#A78BFA>/fpp auth setpassword <bot> <password></#A78BFA><#9691AB>."
+auth-setpassword-done: "{prefix}<#BAFF4F>ꜱᴀᴠᴇᴅ<#9691AB> ᴀ ᴘᴀꜱꜱᴡᴏʀᴅ ꜰᴏʀ {name} - ɪᴛ ᴡɪʟʟ ʟᴏɢ ɪɴ ᴡɪᴛʜ ɪᴛ ᴏɴ ɪᴛꜱ ɴᴇxᴛ ᴊᴏɪɴ."
+auth-setpassword-failed: "{prefix}<#FF6A5C>ᴄᴏᴜʟᴅɴ'ᴛ ꜱᴀᴠᴇ ᴀ ᴘᴀꜱꜱᴡᴏʀᴅ ꜰᴏʀ {name} - ᴄʜᴇᴄᴋ ᴛʜᴇ ᴄᴏɴꜱᴏʟᴇ."

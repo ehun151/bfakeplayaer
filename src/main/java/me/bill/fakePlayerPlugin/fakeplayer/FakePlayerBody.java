@@ -30,9 +30,7 @@ import me.bill.fakePlayerPlugin.util.FppScheduler;
 import me.bill.fakePlayerPlugin.util.TextUtil;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
-import net.kyori.adventure.text.format.TextDecoration;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.scores.PlayerTeam;
 import net.minecraft.world.scores.Team;
@@ -472,18 +470,11 @@ public final class FakePlayerBody {
         }
     }
 
-    /** Row indices, bottom to top. */
-    private static final int ROW_OWNER = 0;
-
-    private static final int ROW_NAME = 1;
-    private static final int ROW_ACTIVITY = 2;
+    /** The only visible row is the bot's display name. */
+    private static final int ROW_NAME = 0;
 
     /**
-     * Spawns the name tag as three separate {@link TextDisplay} rows - activity (top), name
-     * (middle) and the mandatory "bot by &lt;owner&gt;" disclosure (bottom) - each with its own
-     * background plate, like stacked vanilla name tags, and hides the bot's vanilla over-head name.
-     * The name row is the primary entity ({@link FakePlayer#getNametagEntity()}); the other two are
-     * kept in {@link FakePlayer#getNametagExtraEntities()}.
+     * Spawns one custom name row and hides the bot's vanilla over-head name.
      */
     public static Entity spawnNametag(FakePlayer fp, Entity body) {
         if (fp == null || body == null || !Config.nametagSecondLineEnabled()) return null;
@@ -492,10 +483,8 @@ public final class FakePlayerBody {
         removeNametagEntity(fp);
         try {
             hideVanillaName(fp);
-            TextDisplay owner = spawnRow(fp, base, ROW_OWNER);
             TextDisplay name = spawnRow(fp, base, ROW_NAME);
-            TextDisplay activity = spawnRow(fp, base, ROW_ACTIVITY);
-            fp.setNametagExtraEntities(java.util.List.of(activity, owner));
+            fp.setNametagExtraEntities(java.util.List.of());
             fp.setNametagEntity(name);
             return name;
         } catch (Throwable e) {
@@ -529,17 +518,14 @@ public final class FakePlayerBody {
     }
 
     private static Location rowLocation(Location botLoc, int row) {
-        return botLoc.clone().add(0, Config.nametagSecondLineYOffset() + row * Config.nametagRowSpacing(), 0);
+        return botLoc.clone().add(0, Config.nametagSecondLineYOffset(), 0);
     }
 
-    /** True while every row of the tag still exists in the world. */
+    /** True while the name row still exists in the world. */
     public static boolean nametagIntact(FakePlayer fp) {
         Entity primary = fp.getNametagEntity();
         if (primary == null || !primary.isValid()) return false;
-        java.util.List<Entity> extras = fp.getNametagExtraEntities();
-        if (extras.size() != 2) return false;
-        for (Entity e : extras) if (e == null || !e.isValid()) return false;
-        return true;
+        return fp.getNametagExtraEntities().isEmpty();
     }
 
     /**
@@ -555,11 +541,6 @@ public final class FakePlayerBody {
         // spawn didn't stick (e.g. a scoreboard that wasn't ready yet, or a missed broadcast).
         hideVanillaName(fp);
         updateRow(fp, fp.getNametagEntity(), ROW_NAME);
-        java.util.List<Entity> extras = fp.getNametagExtraEntities();
-        if (extras.size() == 2) {
-            updateRow(fp, extras.get(0), ROW_ACTIVITY);
-            updateRow(fp, extras.get(1), ROW_OWNER);
-        }
     }
 
     private static void updateRow(FakePlayer fp, Entity entity, int row) {
@@ -648,7 +629,7 @@ public final class FakePlayerBody {
         }
     }
 
-    /** Keeps every row of the tag glued above the moving bot. Called from the tick loop. */
+    /** Keeps the name row glued above the moving bot. Called from the tick loop. */
     public static void moveNametag(FakePlayer fp, Location botLoc) {
         if (fp == null || botLoc == null) return;
         Entity primary = fp.getNametagEntity();
@@ -660,11 +641,6 @@ public final class FakePlayerBody {
         Player body = fp.getPlayer();
         boolean riding = body != null && body.isInsideVehicle();
         moveRow(primary, rowLocation(botLoc, ROW_NAME), riding);
-        java.util.List<Entity> extras = fp.getNametagExtraEntities();
-        if (extras.size() == 2) {
-            moveRow(extras.get(0), rowLocation(botLoc, ROW_ACTIVITY), riding);
-            moveRow(extras.get(1), rowLocation(botLoc, ROW_OWNER), riding);
-        }
     }
 
     private static void moveRow(Entity tag, Location target, boolean riding) {
@@ -686,29 +662,9 @@ public final class FakePlayerBody {
     }
 
     private static Component buildRow(FakePlayer fp, int row) {
-        String owner = fp.getSpawnedBy() != null && !fp.getSpawnedBy().isBlank() ? fp.getSpawnedBy() : "?";
-        Component indicatorRow =
-                TextUtil.colorize(Config.nametagSecondLineFormat().replace("{owner}", owner));
-        // Dark gray reads better on the translucent plate; the old default (#9691AB) is mapped to it
-        // so existing configs pick the change up without an edit.
-        TextColor legacyGray = TextColor.fromHexString("#9691AB");
-        if (legacyGray.equals(indicatorRow.color())) {
-            indicatorRow = indicatorRow.color(NamedTextColor.DARK_GRAY);
-        }
-        TextColor indicatorColor = indicatorRow.color() != null ? indicatorRow.color() : NamedTextColor.DARK_GRAY;
-        switch (row) {
-            case ROW_ACTIVITY:
-                return Component.text(BotActivity.currentLabel(fp))
-                        .color(indicatorColor)
-                        .decoration(TextDecoration.ITALIC, true);
-            case ROW_NAME: {
-                String rawName = fp.getRawDisplayName() != null ? fp.getRawDisplayName() : fp.getDisplayName();
-                Component nameRow = TextUtil.colorize(rawName != null && !rawName.isBlank() ? rawName : fp.getName());
-                if (nameRow.color() == null) nameRow = nameRow.color(TextColor.fromHexString("#A78BFA"));
-                return nameRow;
-            }
-            default:
-                return indicatorRow;
-        }
+        String rawName = fp.getRawDisplayName() != null ? fp.getRawDisplayName() : fp.getDisplayName();
+        Component nameRow = TextUtil.colorize(rawName != null && !rawName.isBlank() ? rawName : fp.getName());
+        if (nameRow.color() == null) nameRow = nameRow.color(TextColor.fromHexString("#A78BFA"));
+        return nameRow;
     }
 }

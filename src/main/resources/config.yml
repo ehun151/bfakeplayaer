@@ -145,21 +145,15 @@ bot-name:
   user-format: '{bot_name}'
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# BOT NAME TAG (mannequin-style, three rows)
+# BOT NAME TAG (single realistic name)
 # ═══════════════════════════════════════════════════════════════════════════════
-# All three rows are rendered by a floating text_display above the bot; the bot's
-# vanilla over-head name is hidden so it does not overlay.
-#   Row 1 (top)    = current activity (idle/moving/mining/fighting/searching/sneaking/...),
-#                    computed live twice a second - not configurable here, see BotActivity.java.
-#   Row 2 (middle) = the bot's name.
-#   Row 3 (bottom) = the format below.
-# Row 3 is a mandatory disclosure tag and cannot be disabled - every bot must
-# always visibly identify itself as a bot.
-#   {owner} = the player (or CONSOLE) that spawned the bot.
+# A single floating text_display is rendered above the bot; the bot's vanilla
+# over-head name is hidden so it does not overlay.
+# The old format and row-spacing keys remain readable for existing configs but
+# are ignored by the single-row renderer.
 #   y-offset             = blocks above the bot's feet (~1.9 sits just above the head, mannequin-style).
 #   interpolation-ticks  = follow smoothing; ~3 matches the bot's own movement.
-#   background-opacity   = black plate behind each row, 0.0-1.0. 0.25 matches a vanilla name tag.
-#   row-spacing          = blocks between the three stacked rows (each row has its own plate).
+#   background-opacity   = black plate behind the name, 0.0-1.0. 0.25 matches a vanilla name tag.
 # ═══════════════════════════════════════════════════════════════════════════════
 nametag:
   second-line:

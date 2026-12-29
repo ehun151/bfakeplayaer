@@ -407,10 +407,7 @@ public final class Config {
         return cfg.getString("bot-name.user-format", "<gray>[bot-{spawner}-{num}]</gray>");
     }
 
-    /**
-     * The disclosure line ("bot by {owner}") is mandatory and cannot be disabled - every bot must
-     * always visibly identify itself as a bot, never as an indistinguishable real player.
-     */
+    /** Whether FPP should render its single custom name row above a bot. */
     public static boolean nametagSecondLineEnabled() {
         return true;
     }

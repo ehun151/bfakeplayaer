@@ -48,6 +48,8 @@ import me.bill.fakePlayerPlugin.util.FppScheduler;
 
 public class FakePlayerEntityListener implements Listener {
 
+    private static final ThreadLocal<Boolean> COMBAT_DAMAGE_BYPASS = new ThreadLocal<>();
+
     private final FakePlayerPlugin plugin;
     private final FakePlayerManager manager;
     private final ChunkLoader chunkLoader;
@@ -60,11 +62,16 @@ public class FakePlayerEntityListener implements Listener {
         this.chunkLoader = chunkLoader;
     }
 
-    /** Bots never show a death/kill message in chat - matches the rest of the chat-suppression design. */
+    /** Bots never show a death/kill message in chat. CraftEngine also skips this synthetic death. */
     @EventHandler(priority = EventPriority.LOWEST)
     public void onBotDeathMessage(PlayerDeathEvent event) {
         if (!isFakeBotBody(event.getEntity())) return;
         event.deathMessage(null);
+        // CraftEngine's loot listener assumes every Bukkit entity adapts to one of its own entity
+        // wrappers. FPP bots are real ServerPlayers but are not CraftEngine-managed entities, so
+        // passing this synthetic death through would make CraftEngine dereference a null wrapper.
+        // EntityDeathEvent is cancellable and CraftEngine listens with ignoreCancelled=true.
+        if (Bukkit.getPluginManager().isPluginEnabled("CraftEngine")) event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = false)
@@ -103,13 +110,33 @@ public class FakePlayerEntityListener implements Listener {
             event.setDamage(damageEvent.getDamage());
         }
 
-        if (!Config.bodyDamageable()) {
+        if (!Config.bodyDamageable() && !isCombatDamageBypass()) {
             if (event instanceof EntityDamageByEntityEvent) {
                 Config.debugNmsDamage("bodyDamageable=false cancelled entity damage for " + fp.getName());
                 event.setCancelled(true);
                 return;
             }
         }
+    }
+
+    static void applyCombatDamage(Player target, Entity damager, double damage) {
+        if (target == null || !target.isValid() || target.isDead() || !Double.isFinite(damage) || damage <= 0.0) return;
+
+        Boolean previous = COMBAT_DAMAGE_BYPASS.get();
+        COMBAT_DAMAGE_BYPASS.set(Boolean.TRUE);
+        try {
+            // Combat can deliver several pellets in one tick. Do not let the player hurt cooldown
+            // discard a hit that Combat has already selected as a valid target.
+            target.setNoDamageTicks(0);
+            target.damage(damage, damager);
+        } finally {
+            if (previous == null) COMBAT_DAMAGE_BYPASS.remove();
+            else COMBAT_DAMAGE_BYPASS.set(previous);
+        }
+    }
+
+    private static boolean isCombatDamageBypass() {
+        return Boolean.TRUE.equals(COMBAT_DAMAGE_BYPASS.get());
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

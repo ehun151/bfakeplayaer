@@ -121,7 +121,7 @@ public final class ControlCommand implements FppCommand {
         if (key == Key.W) NmsPlayerSpawner.setMovementForward(bot, 1.0f);
         if (key == Key.SNEAK) bot.setSneaking(true);
         if (key == Key.JUMP) NmsPlayerSpawner.setJumping(bot, true);
-        FppScheduler.runAtEntityLater(plugin, bot, () -> {
+        FppScheduler.runAtEntityLaterWithId(plugin, bot, () -> {
             if (!bot.isOnline()) return;
             if (key == Key.W) NmsPlayerSpawner.setMovementForward(bot, 0.0f);
             if (key == Key.SNEAK) bot.setSneaking(false);

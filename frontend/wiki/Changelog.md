@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.1.12 (Beta)
+
+### Fixed
+- `/fpp skin` now queries Mojang's public profile and session services directly, so skin lookup works on offline-mode servers instead of depending on Paper's local profile service.
+
+---
+
 ## v2.1.11 (Beta)
 
 ### Added

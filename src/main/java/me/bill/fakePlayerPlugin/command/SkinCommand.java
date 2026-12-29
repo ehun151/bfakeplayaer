@@ -10,9 +10,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-import com.destroystokyo.paper.profile.PlayerProfile;
-import com.destroystokyo.paper.profile.ProfileProperty;
-
 import me.bill.fakePlayerPlugin.FakePlayerPlugin;
 import me.bill.fakePlayerPlugin.fakeplayer.FakePlayer;
 import me.bill.fakePlayerPlugin.fakeplayer.FakePlayerManager;
@@ -20,7 +17,9 @@ import me.bill.fakePlayerPlugin.fakeplayer.SkinProfile;
 import me.bill.fakePlayerPlugin.lang.Lang;
 import me.bill.fakePlayerPlugin.permission.Perm;
 import me.bill.fakePlayerPlugin.util.BotAccess;
+import me.bill.fakePlayerPlugin.util.FppLogger;
 import me.bill.fakePlayerPlugin.util.FppScheduler;
+import me.bill.fakePlayerPlugin.util.MojangSkinService;
 
 public final class SkinCommand implements FppCommand {
 
@@ -81,33 +80,23 @@ public final class SkinCommand implements FppCommand {
         Player botBody = bot.getPlayer();
         sender.sendMessage(Lang.get("skin-fetching", "bot", bot.getName(), "player", playerName));
 
-        try {
-            PlayerProfile profile = Bukkit.createProfile(playerName);
-            profile.update().whenComplete((updated, error) -> {
-                if (!plugin.isEnabled()) return;
-                if (error != null || updated == null) {
-                    sendAsync(sender, Lang.get("skin-fetch-failed", "player", playerName));
-                    return;
-                }
-
-                ProfileProperty textures = updated.getProperties().stream()
-                        .filter(property -> "textures".equalsIgnoreCase(property.getName()))
-                        .findFirst()
-                        .orElse(null);
-                if (textures == null || textures.getValue() == null || textures.getValue().isBlank()) {
+        FppScheduler.runAsync(plugin, () -> {
+            try {
+                MojangSkinService.Lookup lookup = MojangSkinService.fetch(playerName);
+                if (lookup == null) {
                     sendAsync(sender, Lang.get("skin-player-not-found", "player", playerName));
                     return;
                 }
 
-                String resolvedName = updated.getName() == null || updated.getName().isBlank()
-                        ? playerName
-                        : updated.getName();
-                SkinProfile skin = new SkinProfile(textures.getValue(), textures.getSignature(), "player:" + resolvedName);
-                FppScheduler.runAtEntity(plugin, botBody, () -> applySkin(sender, bot, botBody, skin, resolvedName));
-            });
-        } catch (RuntimeException exception) {
-            sendAsync(sender, Lang.get("skin-fetch-failed", "player", playerName));
-        }
+                SkinProfile skin = new SkinProfile(
+                        lookup.textureValue(), lookup.textureSignature(), "player:" + lookup.name());
+                FppScheduler.runAtEntity(
+                        plugin, botBody, () -> applySkin(sender, bot, botBody, skin, lookup.name()));
+            } catch (Exception exception) {
+                FppLogger.warn("SkinCommand: Mojang lookup failed for " + playerName + " - " + exception.getMessage());
+                sendAsync(sender, Lang.get("skin-fetch-failed", "player", playerName));
+            }
+        });
         return true;
     }
 

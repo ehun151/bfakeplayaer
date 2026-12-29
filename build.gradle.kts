@@ -27,7 +27,7 @@ tasks.compileJava {
 }
 
 group = "me.bill.fpp"
-version = "2.1.11"
+version = "2.1.12"
 
 repositories {
     mavenCentral()

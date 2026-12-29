@@ -71,7 +71,7 @@ public final class AttackCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Fighting bot: guards its post or hunts hostile mobs with real client attacks (AFK mob farms).";
+        return "控制假人守点或追击敌对生物，使用真实玩家攻击方式，适合挂机刷怪。";
     }
 
     @Override

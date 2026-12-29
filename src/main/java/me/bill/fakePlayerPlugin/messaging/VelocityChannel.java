@@ -649,9 +649,9 @@ public final class VelocityChannel implements PluginMessageListener {
                 BotNameConfig.reload();
                 Config.debugConfigSync("[ConfigSync] bot-names.yml reloaded after reactive pull.");
             }
-            case "language/en.yml" -> {
+            case "language/en.yml", "language/zh_cn.yml" -> {
                 Lang.reload();
-                Config.debugConfigSync("[ConfigSync] language/en.yml reloaded after reactive pull.");
+                Config.debugConfigSync("[ConfigSync] " + fileName + " reloaded after reactive pull.");
             }
             default -> Config.debugConfigSync("[ConfigSync] Unknown file for reactive reload: " + fileName);
         }

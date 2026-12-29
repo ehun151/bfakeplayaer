@@ -67,7 +67,7 @@ public final class LeftClickCommand extends AbstractClickCommand {
 
     @Override
     public String getDescription() {
-        return "Bot left-clicks like a real player (attacks what it aims at, else breaks blocks). Default: --once";
+        return "让假人像真实玩家一样左键点击，攻击准心指向的实体或破坏方块。默认执行一次。";
     }
 
     @Override

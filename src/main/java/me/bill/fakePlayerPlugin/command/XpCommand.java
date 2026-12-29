@@ -42,7 +42,7 @@ public class XpCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Collect XP from a bot";
+        return "收取假人的经验值。";
     }
 
     @Override

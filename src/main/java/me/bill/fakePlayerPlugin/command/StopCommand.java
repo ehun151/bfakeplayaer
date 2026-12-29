@@ -96,7 +96,7 @@ public final class StopCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Stop all active tasks for one bot or all bots.";
+        return "停止一个或所有假人的活动任务。";
     }
 
     // ── Command execution ─────────────────────────────────────────────────────

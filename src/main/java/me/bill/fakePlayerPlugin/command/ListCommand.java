@@ -55,7 +55,7 @@ public class ListCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Lists all currently active bots.";
+        return "列出所有活动假人。";
     }
 
     @Override
@@ -127,7 +127,7 @@ public class ListCommand implements FppCommand {
                     ? Component.text("  ◄ ᴘʀᴇᴠ")
                             .color(ACCENT)
                             .clickEvent(ClickEvent.runCommand("/fpp list " + (page - 1)))
-                            .hoverEvent(HoverEvent.showText(Component.text("Page " + (page - 1))))
+                            .hoverEvent(HoverEvent.showText(Component.text("第 " + (page - 1) + " 页")))
                     : Component.text("  ◄").color(MUTED);
 
             Component pageNum =
@@ -137,7 +137,7 @@ public class ListCommand implements FppCommand {
                     ? Component.text("ɴᴇxᴛ ▶")
                             .color(ACCENT)
                             .clickEvent(ClickEvent.runCommand("/fpp list " + (page + 1)))
-                            .hoverEvent(HoverEvent.showText(Component.text("Page " + (page + 1))))
+                            .hoverEvent(HoverEvent.showText(Component.text("第 " + (page + 1) + " 页")))
                     : Component.text("ɴᴇxᴛ ▶").color(MUTED);
 
             sender.sendMessage(prev.append(pageNum).append(next));
@@ -186,7 +186,7 @@ public class ListCommand implements FppCommand {
         Component line2 = Component.empty()
                 .append(Component.text("    "))
                 .append(Component.text("📍 ").color(LABEL))
-                .append(Component.text("(remote server)").color(MUTED));
+                .append(Component.text("（远程服务器）").color(MUTED));
 
         sender.sendMessage(line1);
         sender.sendMessage(line2);

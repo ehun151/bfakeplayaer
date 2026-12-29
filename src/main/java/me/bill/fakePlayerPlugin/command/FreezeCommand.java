@@ -37,7 +37,7 @@ public class FreezeCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Freeze or unfreeze a bot in place.";
+        return "冻结或解除冻结假人。";
     }
 
     @Override

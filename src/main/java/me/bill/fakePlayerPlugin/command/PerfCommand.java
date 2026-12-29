@@ -54,7 +54,7 @@ public final class PerfCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Show server performance diagnostics and trigger benchmark or Spark profiler.";
+        return "查看服务器性能信息，运行基准测试或启动 Spark 分析器。";
     }
 
     @Override

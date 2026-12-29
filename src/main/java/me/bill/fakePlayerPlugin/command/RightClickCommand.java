@@ -68,7 +68,7 @@ public final class RightClickCommand extends AbstractClickCommand {
 
     @Override
     public String getDescription() {
-        return "Bot right-clicks like a real player (interacts with what it aims at, uses items). Default: --once";
+        return "让假人像真实玩家一样右键交互或使用物品。默认执行一次。";
     }
 
     @Override

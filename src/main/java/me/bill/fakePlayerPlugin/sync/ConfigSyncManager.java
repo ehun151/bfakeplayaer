@@ -35,7 +35,8 @@ public final class ConfigSyncManager {
 
     private final Map<String, Long> knownVersions = new ConcurrentHashMap<>();
 
-    private static final List<String> SYNCABLE_FILES = List.of("config.yml", "bot-names.yml", "language/en.yml");
+    private static final List<String> SYNCABLE_FILES = List.of(
+            "config.yml", "bot-names.yml", "language/en.yml", "language/zh_cn.yml");
 
     private static final Set<String> SERVER_SPECIFIC_KEYS = Set.of(
             "database.server-id",

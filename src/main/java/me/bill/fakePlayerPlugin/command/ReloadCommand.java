@@ -49,7 +49,7 @@ public class ReloadCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Reloads the plugin configuration (optionally target a subsystem).";
+        return "重载插件配置，可指定要重载的子系统。";
     }
 
     @Override

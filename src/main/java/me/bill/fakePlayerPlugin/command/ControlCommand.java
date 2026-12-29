@@ -46,12 +46,12 @@ public final class ControlCommand implements FppCommand {
 
     @Override
     public String getUsage() {
-        return "<bot> <left|right|w|sneak|jump> <on|off|toggle|once>";
+        return "<假人> <left|right|w|sneak|jump> <on|off|toggle|once>";
     }
 
     @Override
     public String getDescription() {
-        return "Hold or release left-click, right-click, W, sneak and jump for a bot.";
+        return "控制假人按住或释放左键、右键、W、潜行和跳跃。";
     }
 
     @Override

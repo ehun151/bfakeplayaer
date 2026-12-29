@@ -36,7 +36,7 @@ public class AuthCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Manage bot auto-register/login against an installed login plugin.";
+        return "管理假人通过已安装的登录插件自动注册和登录。";
     }
 
     @Override

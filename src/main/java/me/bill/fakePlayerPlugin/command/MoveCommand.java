@@ -51,7 +51,7 @@ public final class MoveCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Pathfind a bot to another bot/player (follows live) or to fixed coordinates.";
+        return "让假人寻路前往另一个假人、玩家或指定坐标。";
     }
 
     @Override

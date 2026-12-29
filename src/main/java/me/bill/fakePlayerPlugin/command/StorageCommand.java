@@ -60,7 +60,7 @@ public final class StorageCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Set or manage storage targets for a bot (chest, barrel, hopper, shulker, etc.).";
+        return "为假人设置或管理存储点（箱子、木桶、漏斗、潜影盒等）。";
     }
 
     @Override

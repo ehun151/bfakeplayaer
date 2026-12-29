@@ -38,7 +38,7 @@ public class TphCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Teleports your bot(s) to you.";
+        return "将你的假人传送到你身边。";
     }
 
     @Override

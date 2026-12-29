@@ -65,7 +65,7 @@ public final class CheckCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Run a comprehensive system health check on the plugin.";
+        return "全面检查插件系统状态。";
     }
 
     @Override

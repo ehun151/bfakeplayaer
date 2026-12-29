@@ -15,7 +15,7 @@ import me.bill.fakePlayerPlugin.FakePlayerPlugin;
 
 public final class ConfigMigrator {
 
-    public static final int CURRENT_VERSION = 79;
+    public static final int CURRENT_VERSION = 80;
 
     private static boolean rawDebug = false;
 
@@ -144,6 +144,7 @@ public final class ConfigMigrator {
         if (stored < 77) anyChange |= v76to77(cfg);
         if (stored < 78) anyChange |= v77to78(cfg);
         if (stored < 79) anyChange |= v78to79(cfg);
+        if (stored < 80) anyChange |= v79to80(cfg);
 
         fillDefaults(plugin, cfg);
 
@@ -1161,6 +1162,13 @@ public final class ConfigMigrator {
             changed = true;
         }
         return changed;
+    }
+
+    private static boolean v79to80(YamlConfiguration cfg) {
+        if (!cfg.getString("language", "en").equalsIgnoreCase("en")) return false;
+        cfg.set("language", "zh_cn");
+        log("v79→v80", "changed the default language from English to Simplified Chinese");
+        return true;
     }
 
     private static boolean pruneUnknownKeys(ConfigurationSection target, ConfigurationSection defaults, String prefix) {

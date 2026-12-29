@@ -57,7 +57,7 @@ public class InfoCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Query bot session history from the database.";
+        return "从数据库查询假人的会话记录。";
     }
 
     @Override
@@ -105,7 +105,7 @@ public class InfoCommand implements FppCommand {
 
         if ((sub.equals("bot") || sub.equals("spawner")) && args.length < 2) {
             sender.sendMessage(Component.empty()
-                    .append(Component.text("Usage: ").color(LABEL))
+                    .append(Component.text("用法：").color(LABEL))
                     .append(Component.text("/fpp info " + sub + " <name>").color(ACCENT)));
             return true;
         }
@@ -190,7 +190,7 @@ public class InfoCommand implements FppCommand {
 
         if (active.isEmpty()) {
             sender.sendMessage(Component.empty()
-                    .append(Component.text("  No bots are currently active.").color(MUTED)));
+                    .append(Component.text("  当前没有活动假人。").color(MUTED)));
         } else {
             for (FakePlayer fp : active) {
                 sender.sendMessage(Component.empty()
@@ -228,7 +228,7 @@ public class InfoCommand implements FppCommand {
             }
 
             sender.sendMessage(Component.empty()
-                    .append(Component.text("  Use /fpp info <name> or /fpp info spawner" + " <name> for history.")
+                    .append(Component.text("  使用 /fpp info <名称> 或 /fpp info spawner <名称> 查看记录。")
                             .color(MUTED)));
         }
         sender.sendMessage(divider());

@@ -114,8 +114,7 @@ public final class ClearCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Excavate a chunk or area layer by layer, top to bottom, on its own: digs down through the"
-                + " layers, seals fluids, deposits/discards loot, recovers when stuck and builds up if needed.";
+        return "让假人从上到下逐层挖掘区块或区域，可封住液体、存放或丢弃掉落物，卡住时尝试脱困。";
     }
 
     @Override

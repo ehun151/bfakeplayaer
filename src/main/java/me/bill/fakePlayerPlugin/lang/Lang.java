@@ -29,25 +29,29 @@ public final class Lang {
     }
 
     public static void reload() {
+        String language = Config.getLanguage().toLowerCase(java.util.Locale.ROOT);
+        if (!language.equals("zh_cn") && !language.equals("en")) {
+            language = "en";
+        }
+        String resourcePath = "language/" + language + ".yml";
+        YamlFileSyncer.syncMissingKeys(plugin, resourcePath, resourcePath);
 
-        YamlFileSyncer.syncMissingKeys(plugin, "language/en.yml", "language/en.yml");
-
-        File file = new File(plugin.getDataFolder(), "language/en.yml");
+        File file = new File(plugin.getDataFolder(), resourcePath);
         if (!file.exists()) {
-            plugin.saveResource("language/en.yml", false);
+            plugin.saveResource(resourcePath, false);
         }
 
         FileConfiguration disk = YamlConfiguration.loadConfiguration(file);
         disk.options().copyDefaults(true);
 
-        InputStream jarStream = plugin.getResource("language/en.yml");
+        InputStream jarStream = plugin.getResource(resourcePath);
         if (jarStream != null) {
             try {
                 YamlConfiguration jarDefaults =
                         YamlConfiguration.loadConfiguration(new InputStreamReader(jarStream, StandardCharsets.UTF_8));
                 disk.setDefaults(jarDefaults);
             } catch (Exception e) {
-                FppLogger.warn("Lang: failed to load JAR defaults for language/en.yml: " + e.getMessage());
+                FppLogger.warn("Lang: failed to load JAR defaults for " + resourcePath + ": " + e.getMessage());
             }
         }
 

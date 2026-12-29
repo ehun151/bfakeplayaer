@@ -78,10 +78,7 @@ public class SpawnCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Spawns a fake player bot at your location, or --location <x> <y> <z> <world> (admin"
-                + " only; required from console/command blocks). Add actions (attack, move, left-click,"
-                + " right-click, find, storage, sneak, freeze, preset <name>, wait <t>) to have the bot"
-                + " start them as soon as it is online.";
+        return "在你所在位置生成假人，也可使用 --location <x> <y> <z> <world> 指定位置（仅管理员可用，控制台或命令方块必须指定）。可添加攻击、移动、左键点击、右键点击、寻找、存储、潜行、冻结等动作，让假人上线后自动执行。";
     }
 
     @Override

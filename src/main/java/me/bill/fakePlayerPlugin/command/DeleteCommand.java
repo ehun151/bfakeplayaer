@@ -32,7 +32,7 @@ public class DeleteCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Despawns a fake player bot by name.";
+        return "按名称让假人下线。";
     }
 
     @Override

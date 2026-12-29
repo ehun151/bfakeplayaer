@@ -9,8 +9,8 @@
 # Do not edit config-version manually. It is used by the automatic config
 # migrator to safely add new defaults during plugin upgrades.
 # ═══════════════════════════════════════════════════════════════════════════════
-config-version: 74
-language: en
+config-version: 80
+language: zh_cn
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SPAWN LIMITS

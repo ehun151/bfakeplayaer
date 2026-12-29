@@ -46,7 +46,7 @@ public final class RenameCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Rename a bot's display name (identity is unchanged).";
+        return "修改假人显示名称，不会改变假人身份。";
     }
 
     @Override

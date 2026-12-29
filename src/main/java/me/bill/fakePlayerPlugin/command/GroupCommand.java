@@ -40,7 +40,7 @@ public final class GroupCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Create bot groups, run commands for every member and aim at the nearest other group.";
+        return "创建假人分组、批量执行命令，并让分组成员瞄准其他分组中最近的假人。";
     }
 
     @Override

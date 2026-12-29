@@ -130,9 +130,7 @@ public final class FindCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Find and mine nearby blocks the bot could actually see (exposed faces only - no X-ray),"
-                + " follow veins as they open up, auto-equip the right tool and auto-deposit at registered"
-                + " storage when full. --scan only reports what is visible.";
+        return "寻找并挖掘假人实际看得到的附近方块，不会透视；可跟进矿脉、自动装备工具，并在背包满时存入已登记的存储点。--scan 只显示可见方块。";
     }
 
     @Override

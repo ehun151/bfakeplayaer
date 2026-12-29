@@ -30,7 +30,7 @@ public final class UpdateCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Check Modrinth for a new version, or download it for the next restart.";
+        return "检查 Modrinth 上的新版本，或下载更新并在下次重启时安装。";
     }
 
     @Override

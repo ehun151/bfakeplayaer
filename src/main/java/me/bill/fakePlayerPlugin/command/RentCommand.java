@@ -57,7 +57,7 @@ public final class RentCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Rent a bot with real economy currency, billed per hour.";
+        return "使用服务器经济货币租赁假人，按小时计费。";
     }
 
     @Override

@@ -35,7 +35,7 @@ public final class MenuCommand implements FppCommand {
 
     @Override
     public String getDescription() {
-        return "Open the main menu.";
+        return "打开主菜单。";
     }
 
     @Override

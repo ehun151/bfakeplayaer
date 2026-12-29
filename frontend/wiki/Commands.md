@@ -28,6 +28,7 @@ All commands are prefixed with `/fpp` (aliases: `fakeplayer`, `fp`).
 | **update** | `[install]` | Check Modrinth for a new version; `install` downloads it for the next restart | `fpp.update` |
 | **setowner** | `<bot> <player>` | Set the owner of a bot | `fpp.setowner` |
 | **rename** | `<bot> <new name>` | Change a bot's display name (name-tag, tab list, command output). Identity/UUID is unchanged and the "ʙᴏᴛ ʙʏ {owner}" row is kept. Supports colour codes; max 32 visible chars | `fpp.rename` |
+| **skin** | `<bot> <player name>` | Apply a Minecraft account's skin to a live bot by name. The signed skin is fetched automatically and saved with the bot | `fpp.skin` |
 | **info** | `[bot\|spawner] <name>` | Query bot session history from the database | `fpp.info` (admin) / `fpp.info.user` (own bots) |
 | **check** | `[--deep\|--simulation\|--commands\|--listeners\|--nms\|--database\|--folia\|--world\|--config\|--extensions\|--memory\|--all]` | Run a system health check | `fpp.check` |
 | **reload** | `[all\|config\|lang]` | Reloads the plugin configuration (optionally target a subsystem) | `fpp.reload` |
@@ -66,6 +67,7 @@ All commands are prefixed with `/fpp` (aliases: `fakeplayer`, `fp`).
 /fpp attack bot1 --status             # what it is fighting right now
 /fpp sneak bot1 toggle                # toggle sneak state
 /fpp rename bot1 Miner                 # rename bot1's display name to "Miner"
+/fpp skin bot1 Notch                   # apply Notch's current Minecraft skin to bot1
 /fpp stop bot1                        # stop all active tasks on bot1
 /fpp freeze bot1 on                   # freeze bot1
 /fpp inv bot1                         # open bot1 inventory

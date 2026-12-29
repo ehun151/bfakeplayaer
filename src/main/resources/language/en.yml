@@ -323,6 +323,14 @@ rename-invalid:     "{prefix}<#FF6A5C>ᴛʜᴀᴛ ɴᴀᴍᴇ ɪꜱ ᴇᴍᴘᴛ
 rename-too-long:    "{prefix}<#FF6A5C>ɴᴀᴍᴇ ɪꜱ ᴛᴏᴏ ʟᴏɴɢ <#9691AB>(ᴍᴀx <#EEECF7>{max}</#EEECF7> ᴄʜᴀʀᴀᴄᴛᴇʀꜱ)<#FF6A5C>."
 # {name} - bot login name  |  {display} - new display name
 rename-success:     "{prefix}<#9691AB>ʀᴇɴᴀᴍᴇᴅ <#A78BFA>{name}</#A78BFA><#9691AB> ᴛᴏ <#EEECF7>{display}</#EEECF7><#9691AB>."
+skin-usage: "{prefix}<#FF6A5C>ᴜꜱᴀɢᴇ: <#A78BFA>/fpp skin <bot> <player name></#A78BFA>."
+skin-bot-not-found: "{prefix}<#FF6A5C>ʙᴏᴛ <#A78BFA>{bot}</#A78BFA> ɪꜱ ɴᴏᴛ ᴏɴʟɪɴᴇ."
+skin-player-invalid: "{prefix}<#FF6A5C>ᴜꜱᴇ ᴀ ᴠᴀʟɪᴅ 3-16 ᴄʜᴀʀᴀᴄᴛᴇʀ ᴍɪɴᴇᴄʀᴀꜰᴛ ɴᴀᴍᴇ."
+skin-fetching: "{prefix}<#9691AB>ꜰᴇᴛᴄʜɪɴɢ <#A78BFA>{player}</#A78BFA> ꜱᴋɪɴ ꜰᴏʀ <#EEECF7>{bot}</#EEECF7>…"
+skin-player-not-found: "{prefix}<#FF6A5C>ɴᴏ ꜱᴋɪɴ ᴡᴀꜱ ꜰᴏᴜɴᴅ ꜰᴏʀ <#A78BFA>{player}</#A78BFA>."
+skin-fetch-failed: "{prefix}<#FF6A5C>ᴄᴏᴜʟᴅ ɴᴏᴛ ꜰᴇᴛᴄʜ <#A78BFA>{player}</#A78BFA> ꜱᴋɪɴ. ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ."
+skin-applied: "{prefix}<#9691AB>ᴀᴘᴘʟɪᴇᴅ <#A78BFA>{player}</#A78BFA> ꜱᴋɪɴ ᴛᴏ <#EEECF7>{bot}</#EEECF7>."
+skin-apply-failed: "{prefix}<#FF6A5C>ꜱᴋɪɴ ᴡᴀꜱ ꜰᴇᴛᴄʜᴇᴅ ʙᴜᴛ ᴄᴏᴜʟᴅ ɴᴏᴛ ʙᴇ ᴀᴘᴘʟɪᴇᴅ ᴛᴏ <#A78BFA>{bot}</#A78BFA>."
 
 save-disabled:      "{prefix}<#FF6A5C>ᴘᴇʀꜱɪꜱᴛᴇɴᴄᴇ ɪꜱ ᴅɪꜱᴀʙʟᴇᴅ ɪɴ <#EEECF7>config.yml<#FF6A5C>."
 save-unavailable:   "{prefix}<#FF6A5C>ʙᴏᴛ ᴘᴇʀꜱɪꜱᴛᴇɴᴄᴇ ɪꜱ ɴᴏᴛ ᴀᴠᴀɪʟᴀʙʟᴇ."

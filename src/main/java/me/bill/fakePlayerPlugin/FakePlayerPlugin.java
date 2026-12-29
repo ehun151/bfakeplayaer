@@ -27,6 +27,7 @@ import me.bill.fakePlayerPlugin.command.MoveCommand;
 import me.bill.fakePlayerPlugin.command.PerfCommand;
 import me.bill.fakePlayerPlugin.command.ReloadCommand;
 import me.bill.fakePlayerPlugin.command.RenameCommand;
+import me.bill.fakePlayerPlugin.command.SkinCommand;
 import me.bill.fakePlayerPlugin.command.RentCommand;
 import me.bill.fakePlayerPlugin.command.RightClickCommand;
 import me.bill.fakePlayerPlugin.command.SaveCommand;
@@ -354,6 +355,7 @@ public final class FakePlayerPlugin extends JavaPlugin {
         commandManager.register(new FreezeCommand(fakePlayerManager));
         commandManager.register(new SneakCommand(fakePlayerManager));
         commandManager.register(new RenameCommand(fakePlayerManager));
+        commandManager.register(new SkinCommand(this, fakePlayerManager));
         commandManager.register(new PerfCommand(this, fakePlayerManager));
         moveCommand = new MoveCommand(fakePlayerManager, pathfindingService);
         storageStore = new StorageStore(this);

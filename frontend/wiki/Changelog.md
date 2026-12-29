@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.1.11 (Beta)
+
+### Added
+- Added /fpp skin <bot> <player> to apply a Minecraft account skin directly to a live bot. Lookup is asynchronous and the skin is saved with the bot. No skin-list configuration is needed.
+
+---
+
 ## v2.1.10 (Beta)
 
 Attack rework with armor stand support, and a better auto updater.

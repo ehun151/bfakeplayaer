@@ -1,5 +1,5 @@
 name: FakePlayerPlugin
-version: '2.1.10'
+version: '2.1.11'
 main: me.bill.fakePlayerPlugin.FakePlayerPlugin
 api-version: '1.21'
 folia-supported: true
@@ -88,6 +88,7 @@ permissions:
       fpp.group:                true
       fpp.clone:                true
       fpp.rename:               true
+      fpp.skin:                 true
       fpp.settings:             true
       fpp.check:                true
       fpp.move:                 true
@@ -380,6 +381,10 @@ permissions:
 
   fpp.rename:
     description: Rename a bot's display name with /fpp rename <bot> <new name>.
+    default: op
+
+  fpp.skin:
+    description: Apply a Minecraft account skin to a fake player with /fpp skin.
     default: op
 
   # ════════════════════════════════════════════════════════════════════════════

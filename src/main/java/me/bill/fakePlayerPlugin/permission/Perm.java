@@ -63,6 +63,7 @@ public final class Perm {
     public static final String CLONE = "fpp.clone";
 
     public static final String RENAME = "fpp.rename";
+    public static final String SKIN = "fpp.skin";
 
     public static final String INVENTORY = "fpp.inventory";
 

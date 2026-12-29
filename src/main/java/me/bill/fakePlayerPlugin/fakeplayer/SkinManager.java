@@ -16,10 +16,10 @@ import me.bill.fakePlayerPlugin.util.FppLogger;
 import me.bill.fakePlayerPlugin.util.FppScheduler;
 
 /**
- * Core-owned skin orchestration. Skins come exclusively from the rarity pools
- * ({@link SkinPoolService}) - there is no player-name lookup, so a bot can never wear a real
- * account's identity. A bot that already carries a resolved skin (persistence restore, respawn
- * snapshot, manual apply) keeps it; the rarity roll happens once per fresh spawn.
+ * Core-owned skin orchestration. Spawn skins come from the rarity pools
+ * ({@link SkinPoolService}), and commands can also apply a Mojang profile skin directly. A bot that
+ * already carries a resolved skin (persistence restore, respawn snapshot, manual apply) keeps it;
+ * the rarity roll happens once per fresh spawn.
  */
 public final class SkinManager {
 
@@ -85,7 +85,8 @@ public final class SkinManager {
 
     public boolean applySkinFromProfile(@NotNull FakePlayer bot, @Nullable SkinProfile skin) {
         if (skin == null || !skin.isValid()) return false;
-        if (shouldPreserveNameTagSkin(bot) && !skin.getSource().startsWith("nametag:")) return false;
+        boolean manualPlayerSkin = skin.getSource().startsWith("player:");
+        if (shouldPreserveNameTagSkin(bot) && !skin.getSource().startsWith("nametag:") && !manualPlayerSkin) return false;
         boolean applied = applySkinFromTextures(bot, skin.getValue(), skin.getSignature());
         if (applied) {
             bot.setResolvedSkin(skin);

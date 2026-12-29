@@ -165,6 +165,7 @@ Everything runs off one root command: **`/fpp`** (aliases `/fakeplayer`, `/fp`).
 | `/fpp clone` | `<source> <new-name>` | `fpp.clone` | Copy a bot's inventory, equipment, skin and group |
 | `/fpp group` | `create\|add\|run\|aim ...` | `fpp.group` | Manage groups, run collective commands and aim across groups |
 | `/fpp rename` | `<bot> <name>` | `fpp.rename` | Change a bot's display name |
+| `/fpp skin` | `<bot> <player-name>` | `fpp.skin` | Apply a Minecraft account skin to a bot |
 | `/fpp info` | `[bot\|spawner] <name>` | `fpp.info` | Query a bot's session history |
 | `/fpp check` | `--all` | `fpp.check` | Run a full system health check |
 | `/fpp settings` | `[bot]` | `fpp.settings` | Open the interactive settings GUI |

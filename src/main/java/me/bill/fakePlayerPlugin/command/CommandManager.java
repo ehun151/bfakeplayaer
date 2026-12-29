@@ -156,6 +156,7 @@ public class CommandManager implements CommandExecutor, TabCompleter {
                         "inventory",
                         "inv",
                         "settings",
+                        "skin",
                         "xp",
                         "cmd",
                         "left-click",

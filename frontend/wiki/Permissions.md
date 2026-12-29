@@ -72,6 +72,7 @@ server operators, and FPP will always respect it.
   - `fpp.inventory.own` - open the inventory of bots you personally own, without needing `.cmd`/`.rightclick`
 - `fpp.setowner` - transfer bot ownership
 - `fpp.rename` - rename a bot's display name (owners/admins can also rename from the per-bot settings GUI)
+- `fpp.skin` - apply a Minecraft account skin to a bot by player name
 - `fpp.save` - force-save all active bots
 - `fpp.update` - check for and download plugin updates
 - `fpp.settings` - open the settings GUIs (global **and** per-bot)
